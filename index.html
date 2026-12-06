@@ -1133,7 +1133,7 @@ function rowHtml(p, idx){
     +   '<div class="spec">'+specLine(p)+'</div>'
     +   '<div class="tags">'+tags(p)+'</div>'
     +   '<div class="sline"><button class="stoggle" type="button" data-toggle="'+p.id+'" aria-expanded="'+(!!opened[p.id])+'">판매몰 '+p.sellers.length+'곳 가격비교 <span class="ar">▼</span></button>'
-    +     '<span style="color:var(--ink3);font-size:11px">최저 '+wonW(pm)+'</span></div>'
+    +     '<span style="color:var(--ink3);font-size:11px">'+(pm>0?('최저 '+wonW(pm)):'가격 문의')+'</span></div>'
     + '</div>'
     + '<div class="pr">'
     +   '<div class="pcol"><span class="lb">최저가</span><span class="num">'+(pm>0?(won(pm)+'<em>원</em>'):'문의')+'</span>'
