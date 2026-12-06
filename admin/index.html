@@ -469,6 +469,11 @@ async function enterApp(){
     if(String(err.message) === 'NO_SESSION'){ document.getElementById('btnLogout').click(); return; }
     toast('데이터 로드 실패: ' + err.message);
   }
+  try{
+    var me = await sb('/auth/v1/user');
+    var el = document.getElementById('accLast');
+    if(el && me.data && me.data.last_sign_in_at) el.textContent = new Date(me.data.last_sign_in_at).toLocaleString('ko-KR');
+  }catch(e){}
 }
 
 /* ================= 데이터 ================= */
@@ -966,7 +971,6 @@ function renderSettings(){
   document.getElementById('siCompany').value = si.company || '';
   var s = sesGet();
   document.getElementById('accEmail').textContent = (s && s.email) || CFG.adminEmail;
-  document.getElementById('accLast').textContent = s ? new Date().toLocaleString('ko-KR') : '-';
   updatePreview();
 }
 function updatePreview(){
