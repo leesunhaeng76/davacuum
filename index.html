@@ -2164,16 +2164,16 @@ function buildOrder(){
   document.getElementById('ordItems').innerHTML = ORD.items.map(function(it){
     var p = byId[it.id], pr = ordPrice(p);
     return '<div class="oitem">'+thumb(p,'th')
-      + '<div class="mm"><div class="nm">'+esc(p.name)+'</div><div class="pr2">'+wonW(pr)+'원 · 공급가</div></div>'
+      + '<div class="mm"><div class="nm">'+esc(p.name)+'</div><div class="pr2">'+wonW(pr)+' · 공급가</div></div>'
       + '<div class="stp"><button type="button" data-odec="'+it.id+'" aria-label="수량 줄이기"'+(it.qty<=1?' disabled':'')+'>−</button><span>'+it.qty+'</span><button type="button" data-oinc="'+it.id+'" aria-label="수량 늘리기">+</button></div>'
       + '<div class="amt">'+won(pr*it.qty)+'<em>원</em></div></div>';
   }).join('');
   var t = ordTotals();
   document.getElementById('ordSum').innerHTML =
-      '<div class="r"><span>상품 금액 (VAT 포함)</span><b>'+wonW(t.goods)+'원</b></div>'
-    + '<div class="r"><span>공급가액</span><b>'+wonW(t.supply)+'원</b></div>'
-    + '<div class="r"><span>부가세 (10%)</span><b>'+wonW(t.vat)+'원</b></div>'
-    + '<div class="r"><span>배송비</span><b>'+(t.ship>0?wonW(t.ship)+'원':'무료')+'</b></div>'
+      '<div class="r"><span>상품 금액 (VAT 포함)</span><b>'+wonW(t.goods)+'</b></div>'
+    + '<div class="r"><span>공급가액</span><b>'+wonW(t.supply)+'</b></div>'
+    + '<div class="r"><span>부가세 (10%)</span><b>'+wonW(t.vat)+'</b></div>'
+    + '<div class="r"><span>배송비</span><b>'+(t.ship>0?wonW(t.ship):'무료')+'</b></div>'
     + '<div class="r tot"><span>합계</span><b>'+won(t.total)+'<em>원</em></b></div>';
   document.getElementById('ordBank').innerHTML = BANKINFO
     ? '<b>입금 계좌</b><br>'+esc(BANKINFO)
