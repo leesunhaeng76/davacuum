@@ -1156,7 +1156,7 @@ function specLine(p){
   if(p.cat==='pump'){
     return [esc(p.sub||'진공펌프'), (p.speed?won(p.speed)+' L/min':''), (p.vac?p.vac+' Torr':''), (p.kw?p.kw+' kW':''), esc(p.power||'')].filter(Boolean).join(' <span style="color:var(--line2)">/</span> ');
   }
-  return [(p.kind==='mist'?'오일미스트 트랩':'배기 필터'), esc(p.port||''), (p.eff?('여과 '+p.eff):''), (p.cycle?('교체 '+p.cycle):'')].filter(Boolean).join(' <span style="color:var(--line2)">/</span> ');
+  return [(p.kind==='mist'?'오일미스트 트랩':(p.kind==='inlet'?'인렛(분진) 필터':'배기 필터')), esc(p.port||''), (p.eff?('여과 '+p.eff):''), (p.cycle?('교체 '+p.cycle):'')].filter(Boolean).join(' <span style="color:var(--line2)">/</span> ');
 }
 
 function tags(p){
