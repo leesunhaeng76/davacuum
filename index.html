@@ -285,6 +285,29 @@ a{color:inherit;text-decoration:none}
 @media (prefers-color-scheme: dark){ .toast{background:#e9eff8;color:#0b111b} }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ============ open notice ============ */
+.ntc{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.ntc.on{display:flex}
+.ntc-bd{position:absolute;inset:0;background:rgba(9,17,28,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fd .18s ease}
+.ntc-card{position:relative;width:min(380px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px - env(safe-area-inset-bottom));overflow:auto;background:var(--surface);border-radius:18px;padding:24px 20px 14px;text-align:center;box-shadow:var(--shadow-lg);animation:ntcup .24s cubic-bezier(.2,.7,.3,1)}
+@keyframes ntcup{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.ntc-ico{width:52px;height:52px;margin:0 auto 11px;border-radius:16px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.ntc-ico svg{width:28px;height:28px}
+.ntc-card:focus{outline:0}
+.ntc-badge{display:inline-block;font-size:11px;font-weight:900;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 10px;letter-spacing:-.02em}
+.ntc-card h2{margin:9px 0 0;font-size:18px;font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1.35}
+.ntc-body{margin:12px 0 0;padding:13px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);font-size:13px;line-height:1.75}
+.ntc-body p{margin:0}
+.ntc-body p+p{margin-top:3px}
+.ntc-body b{color:var(--ink);font-weight:800}
+.ntc-body .hl{color:var(--blue);font-weight:900}
+.ntc-act{display:flex;gap:8px;margin-top:14px}
+.ntc-b{flex:1 1 0;height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink2);font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.ntc-b.pri{flex:0 0 38%;background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.ntc-b:active{transform:scale(.99)}
+.ntc-b:focus-visible{outline:0;box-shadow:var(--focus)}
+@media (max-width:359px){.ntc-card{padding:20px 14px 12px}.ntc-b{font-size:12px}.ntc-card h2{font-size:16.5px}}
+
 /* ============ sheets ============ */
 .sheet{position:fixed;inset:0;z-index:60;display:none}
 .sheet.open{display:block}
@@ -326,6 +349,11 @@ a{color:inherit;text-decoration:none}
 .qi .mm{flex:1;min-width:0}
 .qi .nm{font-size:12.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .qi .nm span{color:var(--ink2);font-size:11px;margin-right:3px}
+.qi .qtop{display:flex;align-items:flex-start;gap:6px}
+.qi .qtop .nm{flex:1;min-width:0}
+.qrm{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 7px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--ink3);font-size:10.5px;font-weight:800;line-height:1;white-space:nowrap}
+.qrm:hover,.qrm:focus-visible{color:var(--hot);border-color:var(--hot);background:var(--hot-soft)}
+.qrm:active{transform:scale(.96)}
 .qi .mt{font-size:10.5px;color:var(--ink3);margin-top:2px}
 .qi .rw{display:flex;align-items:center;gap:8px;margin-top:6px}
 .stp{display:flex;align-items:center;border:1px solid var(--line2);border-radius:6px;overflow:hidden;height:28px}
@@ -570,6 +598,25 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 오픈 안내 팝업 -->
+<div class="ntc" id="openNotice" aria-hidden="true">
+  <div class="ntc-bd" data-ntc-close></div>
+  <div class="ntc-card" role="dialog" aria-modal="true" aria-labelledby="ntcTtl" aria-describedby="ntcBody" tabindex="-1">
+    <div class="ntc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c3.2 3.6 6 6.9 6 10.2A6 6 0 0 1 6 13.2C6 9.9 8.8 6.6 12 3Z" fill="currentColor" opacity=".18"/><path d="M12 3c3.2 3.6 6 6.9 6 10.2A6 6 0 0 1 6 13.2C6 9.9 8.8 6.6 12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 13.6a2.6 2.6 0 0 0 2.4 2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <span class="ntc-badge">DaVACUUM 오픈 안내</span>
+    <h2 id="ntcTtl">정식 오픈을 준비하고 있습니다</h2>
+    <div class="ntc-body" id="ntcBody">
+      <p>현재 사이트 <b>테스트 중</b>입니다.</p>
+      <p>정식 몰 오픈은 <b class="hl">2027년 1월 중</b> 오픈입니다.</p>
+      <p>감사합니다.</p>
+    </div>
+    <div class="ntc-act">
+      <button class="ntc-b" type="button" data-ntc-day>오늘 하루 보지 않기</button>
+      <button class="ntc-b pri" type="button" data-ntc-close>닫기</button>
+    </div>
+  </div>
+</div>
 
 <!-- 상세검색 (모바일) -->
 <div class="sheet" id="sheetFilter" aria-hidden="true">
@@ -1211,6 +1258,16 @@ function setQty(id, q){
   else { quote[id]=q; store('dv.qty.'+id, String(q)); }
   updateDock(); refreshRow(id); buildQuote();
 }
+function removeQuote(id){
+  if(!byId[id] || !(quote[id] > 0)) return;
+  delete quote[id];
+  unstore('dv.qty.'+id);
+  updateDock();
+  refreshRow(id);
+  if(openSheetName==='quote') buildQuote();
+  if(openSheetName==='match') renderMatch();
+  toast('견적함에서 삭제했습니다.');
+}
 function refreshRow(id){
   var el = document.getElementById('row-'+id);
   if(!el) return;
@@ -1238,7 +1295,8 @@ function buildQuote(){
     var meta = p.cat==='oil' ? (p.vol+'L · ISO VG '+p.vis+' · '+baseLabel(p.base))
       : (p.cat==='pump' ? (p.sub+' · '+p.power) : (p.port+' · '+p.cycle));
     return '<div class="qi">'+thumb(p,'th')
-      + '<div class="mm"><div class="nm"><span>'+esc(BR[p.b].n)+'</span>'+esc(p.name)+'</div>'
+      + '<div class="mm"><div class="qtop"><div class="nm"><span>'+esc(BR[p.b].n)+'</span>'+esc(p.name)+'</div>'
+      + '<button class="qrm" type="button" data-rmq="'+id+'" aria-label="'+esc(p.name)+' 견적함에서 삭제" title="견적함에서 삭제">✕ 삭제</button></div>'
       + '<div class="mt">단가 '+wonW(priceMin(p))+' · '+esc(meta)+'</div>'
       + '<div class="rw"><div class="stp"><button type="button" data-dec="'+id+'" aria-label="수량 줄이기"'+(q<=1?' disabled':'')+'>−</button><span>'+q+'</span><button type="button" data-inc="'+id+'" aria-label="수량 늘리기">+</button></div>'
       + '<span class="amt">'+won(priceMin(p)*q)+'<em>원</em></span></div></div></div>';
@@ -1645,6 +1703,7 @@ document.getElementById('quoteBody').addEventListener('click', function(e){
   var t;
   if((t = e.target.closest('[data-inc]'))){ var id=t.getAttribute('data-inc'); setQty(id, (quote[id]||0)+1); return; }
   if((t = e.target.closest('[data-dec]'))){ var id2=t.getAttribute('data-dec'); setQty(id2, (quote[id2]||0)-1); return; }
+  if((t = e.target.closest('[data-rmq]'))){ removeQuote(t.getAttribute('data-rmq')); return; }
 });
 
 /* 비교 */
@@ -1675,6 +1734,33 @@ document.querySelectorAll('.sheet').forEach(function(s){
   s.addEventListener('click', function(e){ if(e.target.hasAttribute('data-close')) closeSheet(); });
 });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && openSheetName) closeSheet(); });
+
+/* ================= 18. 오픈 안내 팝업 ================= */
+function todayKey(){
+  var d = new Date();
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function showNotice(){
+  var n = document.getElementById('openNotice'); if(!n) return;
+  n.classList.add('on'); n.setAttribute('aria-hidden','false');
+  document.body.classList.add('lock');
+  var c = n.querySelector('.ntc-card'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
+}
+function closeNotice(){
+  var n = document.getElementById('openNotice'); if(!n) return;
+  n.classList.remove('on'); n.setAttribute('aria-hidden','true');
+  if(!document.querySelector('.sheet.open')) document.body.classList.remove('lock');
+}
+(function initNotice(){
+  var n = document.getElementById('openNotice'); if(!n) return;
+  if(localStorage.getItem('dv.notice.hide') === todayKey()) return;
+  setTimeout(showNotice, 350);
+  n.addEventListener('click', function(e){
+    if(e.target.closest('[data-ntc-day]')){ store('dv.notice.hide', todayKey()); closeNotice(); return; }
+    if(e.target.closest('[data-ntc-close]')){ closeNotice(); return; }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && n.classList.contains('on')) closeNotice(); });
+})();
 
 /* ================= 19. 시작 ================= */
 render();
