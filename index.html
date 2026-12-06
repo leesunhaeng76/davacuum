@@ -237,7 +237,7 @@ a{color:inherit;text-decoration:none}
   color:var(--on-blue);font-size:12px;font-weight:800;white-space:nowrap
 }
 .row .pr .add.in{background:var(--surface);color:var(--blue)}
-.row .pr .buy{flex:0 0 auto;height:34px;padding:0 11px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:11.5px;font-weight:900;white-space:nowrap}
+.row .pr .buy{flex:0 0 auto;height:34px;padding:0 9px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:11.5px;font-weight:900;white-space:nowrap}
 .row .pr .buy:active{transform:scale(.99)}
 @media (max-width:400px){.row .pr{gap:6px}.row .pr .add,.row .pr .buy{height:33px;padding:0 8px;font-size:11px}}
 
@@ -1315,7 +1315,7 @@ function rowHtml(p, idx){
     +   '<div class="pcol"><span class="lb">최저가</span><span class="num">'+(pm>0?(won(pm)+'<em>원</em>'):'문의')+'</span>'
     +     '<div class="ship">'+(pm>0?saleLine(p):'판매처 가격 준비 중')+'</div></div>'
     +   '<button class="add'+(inQ?' in':'')+'" type="button" data-add="'+p.id+'">'+(inQ?'담김 '+quote[p.id]:'견적담기')+'</button>'
-    +   (pm>0 ? '<button class="buy" type="button" data-buy="'+p.id+'">🛒 바로 구매</button>' : '')
+    +   (pm>0 ? '<button class="buy" type="button" data-buy="'+p.id+'">🛒바로구매</button>' : '')
     + '</div>'
     + '</article>'
     + sellerBlock(p);
