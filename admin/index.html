@@ -39,7 +39,7 @@ body.lock{overflow:hidden}
 .login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
 .lcard{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:26px 22px 22px}
 .lbrand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.lbrand img{height:44px;width:auto;border-radius:5px;background:#fff;padding:2px 4px}
+.lbrand img{height:64px;width:auto;max-width:none;border-radius:6px;background:#fff;padding:2px 4px}
 .lbrand b{font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.02em}
 .lcard h1{margin:0 0 4px;font-size:21px;font-weight:900;letter-spacing:-.03em}
 .lcard p.sub{margin:0 0 18px;color:var(--ink3);font-size:12.5px}
@@ -65,12 +65,12 @@ body.lock{overflow:hidden}
 /* ---------- app shell ---------- */
 .topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .topin{max-width:1280px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px}
-.topin img{height:38px;width:auto;border-radius:5px;background:#fff;padding:2px 3px}
+.topin img{height:48px;width:auto;max-width:none;border-radius:5px;background:#fff;padding:2px 3px}
 .topin .ttl{font-size:14px;font-weight:900;letter-spacing:-.03em}
 .topin .ttl small{display:block;font-size:10.5px;color:var(--ink3);font-weight:700;letter-spacing:0}
 .topin .sp{flex:1}
 .topin .who{font-size:11.5px;color:var(--ink3);display:none}
-@media(min-width:720px){.topin .who{display:block}}
+@media(min-width:720px){.topin .who{display:block}.topin img{height:56px}}
 .tabs{max-width:1280px;margin:0 auto;padding:0 8px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;height:46px;padding:0 14px;font-size:13.5px;font-weight:800;color:var(--ink2);
@@ -152,6 +152,10 @@ main{max-width:1280px;margin:0 auto;padding:16px 14px 60px}
 .prev .bod .hl{color:var(--blue);font-weight:900}
 .rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .rowline:last-child{border-bottom:0}
+.adslot{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--surface)}
+.adslot .rowline{padding-top:0}
+.adslot .rowline .k .sd{display:block;font-size:10.5px;font-weight:600;color:var(--ink3);margin-top:2px;letter-spacing:0}
+.adslot .field{margin-top:8px}
 .rowline .k{font-size:12.5px;font-weight:800;color:var(--ink2)}
 .rowline .v{font-size:12px;color:var(--ink3)}
 
@@ -271,6 +275,12 @@ main{max-width:1280px;margin:0 auto;padding:16px 14px 60px}
         <button class="btn pri" id="btnSaveSettings" type="button">설정 저장</button></div>
       <div class="pbody">
         <div class="setcard">
+          <h3>광고 배너 (3개 슬롯)</h3>
+          <p class="hint" style="margin:-4px 0 10px">메인 사이트의 ① 상단 ② PC 사이드바 ③ 목록 중간 자리입니다. 이미지를 등록하지 않으면 ‘배너 광고 문의’ 안내 박스가 그대로 노출되어 광고 자리를 확인할 수 있습니다. 이미지를 올리면 해당 자리에 배너가 표시됩니다.</p>
+          <div id="adSlots"></div>
+        </div>
+
+        <div class="setcard">
           <h3>오픈 안내 팝업</h3>
           <div class="rowline">
             <div class="k">팝업 표시</div>
@@ -347,7 +357,7 @@ var CFG = {
 var CATN = {oil:'진공오일', pump:'진공펌프', filter:'오일미스트/필터'};
 var BRANDS = {
   molly:'몰리테크', wsa:'WSA', kodivac:'코디박', wooseong:'우성진공', iel:'아이엘테크',
-  leybold:'라이볼드', edwards:'에드워드', etc:'기타'
+  leybold:'레이볼트', edwards:'에드워드', etc:'기타'
 };
 
 /* ================= 세션 ================= */
@@ -958,6 +968,71 @@ document.getElementById('btnNewOffer').addEventListener('click', function(){ if(
 
 /* ================= 설정 ================= */
 var st = {enabled:true};
+var AD_META = [
+  {k:'top',    n:'① 상단 메인 배너', d:'카테고리·브랜드 바 아래 가로 배너 (모바일·PC 공통)'},
+  {k:'side',   n:'② 좌측 사이드바 배너', d:'PC 상세검색 하단 세로/정사각 (PC 전용)'},
+  {k:'infeed', n:'③ 상품 목록 인피드 배너', d:'상품 목록 6번째 칸 앞 가로 배너'}
+];
+var adState = {};
+function adField(k, f){
+  var el = document.querySelector('[data-adk="' + k + '"][data-adf="' + f + '"]');
+  return el ? el.value.trim() : '';
+}
+function renderAdSlots(){
+  var cur = setting('ad_slots', {}) || {};
+  AD_META.forEach(function(m){ adState[m.k] = {enabled: ((cur[m.k] || {}).enabled !== false)}; });
+  document.getElementById('adSlots').innerHTML = AD_META.map(function(m){
+    var c = cur[m.k] || {};
+    var img = c.image_url || '';
+    return '<div class="adslot" data-slot="' + m.k + '">'
+      + '<div class="rowline"><div class="k">' + m.n + '<span class="sd">' + m.d + '</span></div>'
+      + '<div class="v"><button class="sw" type="button" role="switch" aria-label="' + m.n + ' 표시" aria-checked="' + adState[m.k].enabled + '" data-adsw="' + m.k + '"></button></div></div>'
+      + '<div class="grid2">'
+      + '<div class="field"><label>제목</label><input type="text" data-adk="' + m.k + '" data-adf="title" placeholder="배너 광고 문의" value="' + esc(c.title || '') + '"></div>'
+      + '<div class="field"><label>문구</label><input type="text" data-adk="' + m.k + '" data-adf="subtitle" placeholder="진공오일·진공펌프 업체 광고를 모집합니다 · 031-8042-7051" value="' + esc(c.subtitle || '') + '"></div>'
+      + '</div>'
+      + '<div class="grid2">'
+      + '<div class="field"><label>배너 이미지 URL</label><input type="text" id="adImg-' + m.k + '" data-adk="' + m.k + '" data-adf="image_url" placeholder="https://… 또는 아래에서 업로드" value="' + esc(img) + '"></div>'
+      + '<div class="field"><label>클릭 URL</label><input type="text" data-adk="' + m.k + '" data-adf="link_url" placeholder="https://… (비우면 메일 문의로 연결)" value="' + esc(c.link_url || '') + '"></div>'
+      + '</div>'
+      + '<div class="imgsrc"><div class="imgprev" id="adPrev-' + m.k + '">' + (img ? '<img src="' + esc(img) + '" alt="">' : '이미지 없음') + '</div>'
+      + '<div><label class="filebtn">🖼 배너 이미지 업로드<input type="file" accept="image/*" data-adfile="' + m.k + '"></label>'
+      + '<div class="hint" style="margin:6px 0 0">권장 크기 — 상단/인피드 1200×120, 사이드 400×400</div></div></div>'
+      + '</div>';
+  }).join('');
+}
+document.getElementById('adSlots').addEventListener('click', function(e){
+  var sw = e.target.closest('[data-adsw]'); if(!sw) return;
+  var k = sw.getAttribute('data-adsw');
+  adState[k].enabled = sw.getAttribute('aria-checked') !== 'true';
+  sw.setAttribute('aria-checked', String(adState[k].enabled));
+});
+document.getElementById('adSlots').addEventListener('input', function(e){
+  var inp = e.target.closest('[data-adf="image_url"]'); if(!inp) return;
+  var k = inp.getAttribute('data-adk'), v = inp.value.trim();
+  var box = document.getElementById('adPrev-' + k);
+  box.innerHTML = v ? '<img src="' + esc(v) + '" alt="" onerror="this.parentNode.textContent=\'이미지 없음\'">' : '이미지 없음';
+});
+document.getElementById('adSlots').addEventListener('change', async function(e){
+  var inp = e.target.closest('[data-adfile]'); if(!inp) return;
+  var k = inp.getAttribute('data-adfile');
+  var f = inp.files && inp.files[0]; if(!f) return;
+  if(f.size > 5 * 1024 * 1024){ toast('5MB 이하 이미지만 업로드할 수 있습니다.'); return; }
+  var prev = document.getElementById('adPrev-' + k);
+  prev.innerHTML = '<span class="spin"></span>';
+  try{
+    var name = 'ad-' + k + '-' + Date.now() + '.' + (f.name.split('.').pop() || 'jpg').toLowerCase();
+    var path = 'ads/' + name;
+    await sb('/storage/v1/object/' + CFG.bucket + '/' + encodeURI(path), {method:'POST', body:f, type:f.type || 'image/jpeg'});
+    var url = CFG.url + '/storage/v1/object/public/' + CFG.bucket + '/' + encodeURI(path);
+    document.getElementById('adImg-' + k).value = url;
+    prev.innerHTML = '<img src="' + esc(url) + '" alt="">';
+    toast('배너 이미지를 업로드했습니다. 「설정 저장」을 눌러 적용하세요.');
+  }catch(err){
+    prev.innerHTML = '업로드 실패';
+    toast('업로드 실패: ' + err.message);
+  }
+});
 function renderSettings(){
   var n = setting('notice_popup', {enabled:true, badge:'DaVACUUM 오픈 안내', title:'정식 오픈을 준비하고 있습니다', lines:[]});
   st.enabled = n.enabled !== false;
@@ -969,6 +1044,7 @@ function renderSettings(){
   document.getElementById('siPhone').value = si.phone || '';
   document.getElementById('siEmail').value = si.email || '';
   document.getElementById('siCompany').value = si.company || '';
+  renderAdSlots();
   var s = sesGet();
   document.getElementById('accEmail').textContent = (s && s.email) || CFG.adminEmail;
   updatePreview();
@@ -999,12 +1075,23 @@ document.getElementById('btnSaveSettings').addEventListener('click', async funct
     email: document.getElementById('siEmail').value.trim(),
     company: document.getElementById('siCompany').value.trim()
   };
+  var ads = {};
+  AD_META.forEach(function(m){
+    ads[m.k] = {
+      enabled: !!adState[m.k].enabled,
+      title: adField(m.k, 'title'),
+      subtitle: adField(m.k, 'subtitle'),
+      image_url: adField(m.k, 'image_url'),
+      link_url: adField(m.k, 'link_url')
+    };
+  });
   try{
     await sb(REST + 'site_settings', {method:'POST',
       json:[{key:'notice_popup', value:notice, updated_at:new Date().toISOString()},
-            {key:'site_info', value:info, updated_at:new Date().toISOString()}],
+            {key:'site_info', value:info, updated_at:new Date().toISOString()},
+            {key:'ad_slots', value:ads, updated_at:new Date().toISOString()}],
       prefer:'resolution=merge-duplicates,return=minimal'});
-    state.settings.notice_popup = notice; state.settings.site_info = info;
+    state.settings.notice_popup = notice; state.settings.site_info = info; state.settings.ad_slots = ads;
     toast('설정을 저장했습니다. 사이트에 바로 반영됩니다.');
   }catch(err){ toast('저장 실패: ' + err.message); }
   finally{ btn.disabled = false; btn.textContent = '설정 저장'; }

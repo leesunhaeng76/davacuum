@@ -83,10 +83,10 @@ a{color:inherit;text-decoration:none}
 /* ============ header ============ */
 .hd{background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .hd-top{background:var(--surface)}
-.hd-in{max-width:1240px;margin:0 auto;padding:10px 12px 8px;display:flex;align-items:center;gap:10px}
+.hd-in{max-width:1240px;margin:0 auto;padding:8px 12px 7px;display:flex;align-items:center;gap:10px}
 /* 로고: 3D 락업 이미지. 밝은 배경 그림이라 흰 배지를 깔아 다크 모드에서도 자연스럽게 */
-.logo{display:flex;align-items:center;flex:0 0 auto;flex-shrink:0;padding:3px 6px;border-radius:8px;background:#fff}
-.logo img{display:block;height:46px;width:auto;max-width:none;border-radius:4px}
+.logo{display:flex;align-items:center;flex:0 0 auto;flex-shrink:0;padding:2px 4px;border-radius:6px;background:#fff;line-height:0}
+.logo img{display:block;height:62px;width:auto;max-width:none;border-radius:3px}
 @media (prefers-color-scheme: dark){
   .logo{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 2px 10px rgba(0,0,0,.45)}
 }
@@ -121,6 +121,24 @@ a{color:inherit;text-decoration:none}
 .bb small{font-family:var(--mono);font-size:9.5px;color:var(--ink3);font-weight:600}
 .bb[aria-pressed="true"]{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
 .bb.more{color:var(--ink3);border-style:dashed}
+
+/* ============ 광고 슬롯 (AD) ============ */
+.ad{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--surface2);overflow:hidden}
+.ad .adtag{position:absolute;left:7px;top:7px;z-index:2;font-size:9px;font-weight:900;letter-spacing:.08em;color:var(--ink3);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px;line-height:1.5}
+.ad a{display:block;color:inherit;text-decoration:none}
+.ad img{display:block;width:100%;height:auto;max-height:120px;object-fit:contain;background:var(--surface)}
+.ad .adbox{display:flex;align-items:center;justify-content:center;gap:4px 10px;flex-wrap:wrap;min-height:62px;padding:12px 16px;text-align:center;color:var(--ink3)}
+.ad .adbox b{font-size:12.5px;font-weight:900;color:var(--ink2);letter-spacing:-.01em}
+.ad .adbox span{font-size:11.5px;line-height:1.5}
+.ad-empty{background:repeating-linear-gradient(135deg,var(--surface2),var(--surface2) 10px,var(--surface) 10px,var(--surface) 20px)}
+.adbar{max-width:1240px;margin:0 auto;padding:10px 12px 0}
+.sidead{margin:16px 0 4px}
+.sidead .ad .adbox{flex-direction:column;min-height:180px;padding:20px 10px}
+.sidead .ad .adbox b{font-size:12px}
+.sidead .ad .adbox span{font-size:10.5px}
+.rows > .ad{margin:10px 2px}
+@media (min-width:900px){ .ad img{max-height:132px} }
+@media (max-width:359px){ .ad .adbox{padding:10px} }
 
 /* ============ layout ============ */
 .page{max-width:1240px;margin:0 auto;padding:14px 12px 130px;display:block}
@@ -456,10 +474,10 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
 
 /* ============ desktop ============ */
 @media (min-width:900px){
-  .hd-in{padding:12px 12px 9px}
+  .hd-in{padding:8px 12px 7px}
   .hd-links{display:flex}
-  .logo{padding:4px 7px;border-radius:9px}
-  .logo img{height:60px}
+  .logo{padding:3px 5px;border-radius:7px}
+  .logo img{height:84px}
   .cat button{height:46px;font-size:14.5px;padding:0 16px}
   .page{display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;padding-top:16px;align-items:start}
   .side{
@@ -513,7 +531,8 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
   .row .thumb{width:76px;height:76px}
   .row .pr .num{font-size:17px}
   .stbl .srow{grid-template-columns:minmax(0,1fr) 74px 40px;gap:4px}
-  .logo img{height:38px}
+  .hd-in{padding:7px 10px 6px;gap:8px}
+  .logo img{height:48px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -551,6 +570,8 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
   <nav class="cat" id="catNav" aria-label="카테고리"></nav>
   <div class="brandbar" id="brandBar" aria-label="주요 브랜드 바로가기"></div>
 </header>
+
+<div class="adbar" id="adTop"></div>
 
 <div class="page">
   <aside class="side" id="side" aria-label="상세검색"></aside>
@@ -693,8 +714,10 @@ var BR = {
   kodivac: {n:'코디박',     en:'KODIVAC',    c:'#65a30d'},
   wooseong:{n:'우성진공',   en:'WOOSUNG',    c:'#0d9488'},
   iel:     {n:'아이엘테크', en:'I.L.TECH',   c:'#c026d3'},
-  leybold: {n:'라이볼드',   en:'LEYBOLD',    c:'#2563eb'},
+  leybold: {n:'레이볼트',   en:'LEYBOLD',    c:'#2563eb'},
   edwards: {n:'에드워드',   en:'EDWARDS',    c:'#7c3aed'},
+  busch:   {n:'부쉬',     en:'BUSCH',    c:'#0f766e'},
+  wonchang:{n:'원창진공', en:'WONCHANG', c:'#b45309'},
   etc:     {n:'기타',       en:'ETC',        c:'#64748b'}
 };
 var BRAND_ORDER = ['molly','wsa','kodivac','wooseong','iel','leybold','edwards'];
@@ -797,6 +820,38 @@ var P = [
   {id:'p-ils12', cat:'pump', b:'iel', name:'IL-SC12 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:200, vac:'1×10⁻²', kw:0.55, power:'단상 220V', price:3850000, pop:56, img:'edw-xds35i',
    oil:{off:null, alt:[]}, use:'클린 공정·시료 전처리'},
 
+  /* ---- 부쉬(Busch) 오일 회전베인 · 원창진공 WOVP (오일 매칭용) ---- */
+  {id:'p-bus-ra0025f', cat:'pump', b:'busch', name:'R5 RA 0025 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:25, vac:'7.5×10⁻²', kw:1.0, power:'삼상 220/380V', price:null, pop:62, img:'', oil:{off:null, alt:['o-lvo210-4', 'o-kv100-4']},
+   use:'진공 포장·성형'},
+  {id:'p-bus-ra0040f', cat:'pump', b:'busch', name:'R5 RA 0040 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:40, vac:'7.5×10⁻²', kw:1.4, power:'삼상 220/380V', price:null, pop:58, img:'', oil:{off:null, alt:['o-lvo210-4', 'o-kv100-4']},
+   use:'진공 포장·열처리'},
+  {id:'p-bus-ra0063f', cat:'pump', b:'busch', name:'R5 RA 0063 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:63, vac:'7.5×10⁻²', kw:2.0, power:'삼상 220/380V', price:null, pop:54, img:'', oil:{off:null, alt:['o-lvo210-4', 'o-kv100-4', 'o-m5000-20']},
+   use:'코팅·건조 라인'},
+  {id:'p-bus-ra0100f', cat:'pump', b:'busch', name:'R5 RA 0100 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:100, vac:'7.5×10⁻²', kw:2.7, power:'삼상 220/380V', price:null, pop:50, img:'', oil:{off:null, alt:['o-lvo210-4', 'o-kv100-4', 'o-m5000-20']},
+   use:'중형 포장·산업 라인'},
+  {id:'p-bus-ra0160f', cat:'pump', b:'busch', name:'R5 RA 0160 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:160, vac:'7.5×10⁻²', kw:4.0, power:'삼상 380V', price:null, pop:44, img:'', oil:{off:null, alt:['o-m5000-20', 'o-ws300-18', 'o-kv100-4']},
+   use:'대형 포장·진공로'},
+  {id:'p-bus-ra0250f', cat:'pump', b:'busch', name:'R5 RA 0250 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:250, vac:'7.5×10⁻²', kw:5.5, power:'삼상 380V', price:null, pop:38, img:'', oil:{off:null, alt:['o-m5000-20', 'o-ws300-18', 'o-kv100-4']},
+   use:'산업용 대용량 배기'},
+  {id:'p-bus-ra0302f', cat:'pump', b:'busch', name:'R5 RA 0302 F 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단', speed:300, vac:'7.5×10⁻²', kw:7.5, power:'삼상 380V', price:null, pop:34, img:'', oil:{off:null, alt:['o-m5000-20', 'o-ws300-18', 'o-kv100-4']},
+   use:'산업용 대용량 배기'},
+  {id:'p-wc-0020', cat:'pump', b:'wonchang', name:'WOVP-0020 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · NM 2 mbar', speed:10, vac:'1.5', kw:0.4, power:'단상 220V', price:null, pop:60, img:'', oil:{off:null, alt:['o-m1000-4', 'o-ug15-1']},
+   use:'소형 흡착·탈포'},
+  {id:'p-wc-0030', cat:'pump', b:'wonchang', name:'WOVP-0030 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · NM 2 mbar', speed:15, vac:'1.5', kw:0.75, power:'단상 220V', price:null, pop:56, img:'', oil:{off:null, alt:['o-m1000-4', 'o-ug15-1']},
+   use:'소형 흡착·포장'},
+  {id:'p-wc-0040', cat:'pump', b:'wonchang', name:'WOVP-0040 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · NM 2 mbar', speed:20, vac:'1.5', kw:0.9, power:'단상 220V', price:null, pop:52, img:'', oil:{off:null, alt:['o-m1000-4', 'o-ug15-1']},
+   use:'실험실·포장 라인'},
+  {id:'p-wc-0060', cat:'pump', b:'wonchang', name:'WOVP-0060 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · H 0.1 mbar', speed:30, vac:'7.5×10⁻²', kw:1.1, power:'삼상 380V', price:null, pop:48, img:'', oil:{off:null, alt:['o-m3000-4', 'o-lvo130-1', 'o-kv100-4']},
+   use:'진공 포장·건조'},
+  {id:'p-wc-0080', cat:'pump', b:'wonchang', name:'WOVP-0080 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · H 0.1 mbar', speed:40, vac:'7.5×10⁻²', kw:1.1, power:'삼상 380V', price:null, pop:45, img:'', oil:{off:null, alt:['o-m3000-4', 'o-lvo130-1', 'o-kv100-4']},
+   use:'진공 포장·열처리'},
+  {id:'p-wc-0120', cat:'pump', b:'wonchang', name:'WOVP-0120 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · H 0.1 mbar', speed:63, vac:'7.5×10⁻²', kw:1.5, power:'삼상 380V', price:null, pop:41, img:'', oil:{off:null, alt:['o-ws200-20', 'o-m3000-4', 'o-kv100-4']},
+   use:'중형 포장·코팅'},
+  {id:'p-wc-0130', cat:'pump', b:'wonchang', name:'WOVP-0130 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · H 0.1 mbar', speed:65, vac:'7.5×10⁻²', kw:1.5, power:'삼상 380V', price:null, pop:39, img:'', oil:{off:null, alt:['o-ws200-20', 'o-m3000-4', 'o-kv100-4']},
+   use:'중형 포장·코팅'},
+  {id:'p-wc-0200', cat:'pump', b:'wonchang', name:'WOVP-0200 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 1단 · H 0.1 mbar', speed:100, vac:'7.5×10⁻²', kw:2.2, power:'삼상 380V', price:null, pop:35, img:'', oil:{off:null, alt:['o-ws200-20', 'o-m3000-4', 'o-kv100-4']},
+   use:'산업용 배기'},
+
   /* ---- 오일미스트 / 필터 ---- */
   {id:'f-tmf12', cat:'filter', b:'wooseong', name:'TMF-12 오일미스트 트랩 KF25', kind:'mist', port:'KF25', eff:'99.9%', cycle:'6~12개월', price:180000, pop:80, img:'ws-tmf',
    compat:'W2V-10·40 · 소형 2단'},
@@ -811,7 +866,25 @@ var P = [
   {id:'f-emf20', cat:'filter', b:'edwards', name:'EMF20 오일미스트 필터 KF25', kind:'mist', port:'KF25', eff:'99.9%', cycle:'12개월', price:290000, pop:62, img:'edw-emf20',
    compat:'RV12·RV8 배기구'},
   {id:'f-bsf10', cat:'filter', b:'etc', name:'BSF10 배기 필터 KF25 (36㎥/h)', kind:'exhaust', port:'KF25', eff:'99.9%', cycle:'6~12개월', price:165000, pop:58, img:'filter-bsf10',
-   compat:'소형 회전베인 범용'}
+   compat:'소형 회전베인 범용'},
+
+  /* ---- WSA 오일미스트 트랩 · 인렛(분진) 필터 ---- */
+  {id:'f-wof150pc', cat:'filter', b:'wsa', name:'WOF-150(PC) 오일미스트 트랩 NW25', kind:'mist', port:'NW25', eff:'', cycle:'', price:125000, pop:72, img:'wsa-wof150pc',
+   compat:'W2V-10·20·40'},
+  {id:'f-wof150m', cat:'filter', b:'wsa', name:'WOF-150(Metal) 오일미스트 트랩 NW25', kind:'mist', port:'NW25', eff:'', cycle:'', price:260000, pop:66, img:'wsa-wof150m',
+   compat:'W2V-10·20·40'},
+  {id:'f-wof200m', cat:'filter', b:'wsa', name:'WOF-200(Metal) 오일미스트 트랩 NW25', kind:'mist', port:'NW25', eff:'', cycle:'', price:null, pop:52, img:'wsa-wof200m',
+   compat:'W2V-10·20·40'},
+  {id:'f-wof250pa', cat:'filter', b:'wsa', name:'WOF-250(PA) 오일미스트 트랩 NW40', kind:'mist', port:'NW40', eff:'', cycle:'', price:250000, pop:58, img:'wsa-wof250pa',
+   compat:'W2V-60·80'},
+  {id:'f-wof350m', cat:'filter', b:'wsa', name:'WOF-350(Metal) 오일미스트 트랩 1¼"', kind:'mist', port:'1¼"', eff:'', cycle:'', price:480000, pop:50, img:'wsa-wof350m',
+   compat:'W2V-60~150'},
+  {id:'f-wof450m', cat:'filter', b:'wsa', name:'WOF-450(Metal) 오일미스트 트랩 2"', kind:'mist', port:'2"', eff:'', cycle:'', price:870000, pop:42, img:'wsa-wof450m',
+   compat:'W2V-180 대형'},
+  {id:'f-wmt250', cat:'filter', b:'wsa', name:'WMT-250 인렛(분진) 필터 NW25', kind:'inlet', port:'NW25', eff:'', cycle:'', price:110000, pop:64, img:'wsa-wmt250',
+   compat:'W2V-10·20·40 흡입구'},
+  {id:'f-wmt400', cat:'filter', b:'wsa', name:'WMT-400 인렛(분진) 필터 NW40', kind:'inlet', port:'NW40', eff:'', cycle:'', price:110000, pop:56, img:'wsa-wmt400',
+   compat:'W2V-40·60 흡입구'},
 ];
 
 /* 판매처 */
@@ -1169,7 +1242,10 @@ function renderList(){
   var sub = state.q ? '“'+esc(state.q)+'” 검색 결과' : '진공오일 · 진공펌프 · 오일미스트/필터';
   elSub.innerHTML = sub;
   elTot.textContent = arr.length;
-  elRows.innerHTML = arr.map(rowHtml).join('');
+  var __rows = arr.map(rowHtml);
+  var __ad = adHtml('infeed');
+  if(__ad){ if(__rows.length > 5) __rows.splice(5, 0, __ad); else __rows.push(__ad); }
+  elRows.innerHTML = __rows.join('');
   if(!arr.length){
     elEmpty.innerHTML = '<div class="empty"><b>조건에 맞는 상품이 없습니다.</b><br>검색어를 지우거나 필터를 줄여 보세요.<div><button class="btn" type="button" id="emptyReset">조건 초기화</button></div></div>';
     var er = document.getElementById('emptyReset');
@@ -1211,13 +1287,15 @@ function filterHtml(){
 }
 function renderSide(){
   if(state.cat==='brand'){
-    elSide.innerHTML = '<div class="sh"><b>브랜드관</b></div><p class="fnote" style="padding:10px 0 14px;line-height:1.7">브랜드를 고르면 그 브랜드의 진공오일·펌프·필터를 한 화면에 모아 보여드립니다.<br><br>상품 목록에서 상세검색을 쓰려면 위 카테고리에서 <b>전체</b>나 <b>진공오일</b> 등을 선택하세요.</p>';
+    elSide.innerHTML = '<div class="sh"><b>브랜드관</b></div><p class="fnote" style="padding:10px 0 14px;line-height:1.7">브랜드를 고르면 그 브랜드의 진공오일·펌프·필터를 한 화면에 모아 보여드립니다.<br><br>상품 목록에서 상세검색을 쓰려면 위 카테고리에서 <b>전체</b>나 <b>진공오일</b> 등을 선택하세요.</p>'
+      + '<div class="sidead">' + adHtml('side') + '</div>';
     return;
   }
   var n = activeCount();
   elSide.innerHTML = '<div class="sh"><b>상세검색</b><button type="button" id="sideReset">'+(n?'선택 초기화('+n+')':'초기화')+'</button></div>'
     + filterHtml()
-    + '<div class="ffoot"><button class="rs" type="button" id="sideReset2">필터 초기화</button></div>';
+    + '<div class="ffoot"><button class="rs" type="button" id="sideReset2">필터 초기화</button></div>'
+    + '<div class="sidead">' + adHtml('side') + '</div>';
 }
 
 function buildFilterSheet(){
@@ -1348,7 +1426,7 @@ function cmpRowsFor(cat){
   ];
   return [
     {k:'브랜드', v:function(p){ return BR[p.b].n; }},
-    {k:'방식', v:function(p){ return p.kind==='mist'?'오일미스트 트랩':'배기 필터'; }},
+    {k:'방식', v:function(p){ return p.kind==='mist'?'오일미스트 트랩':(p.kind==='inlet'?'인렛(분진) 필터':'배기 필터'); }},
     {k:'연결', v:function(p){ return p.port; }},
     {k:'여과효율', v:function(p){ return p.eff; }},
     {k:'교체주기', v:function(p){ return p.cycle; }},
@@ -1453,7 +1531,7 @@ function renderMatch(){
   }
   var p = byId[id];
   var html = '<div class="mnote"><b>'+esc(BR[p.b].n+' '+p.name.replace(' 진공펌프',''))+'</b> · '+esc(p.sub)+' · '+won(p.speed)+' L/min · '+p.vac+' Torr'
-    + '<br><span style="color:var(--ink3)">'+(p.oil.off?('권장: '+esc(byId[p.oil.off].name)):'건식 · 진공오일 불필요')+'</span></div>';
+    + '<br><span style="color:var(--ink3)">'+(p.oil.off?('권장: '+esc(byId[p.oil.off].name)):(p.oil.alt.length?'순정 오일은 카탈로그에 없음 · 대체 오일 참고':'건식 · 진공오일 불필요'))+'</span></div>';
   if(!p.oil.off && !p.oil.alt.length){
     html += '<p class="fnote">건식 스크롤·스크류, 루츠 부스터는 진공오일 대신 베어링 그리스와 실(seal) 점검이 중요합니다. 백킹 펌프를 쓰는 경우 그 펌프의 오일은 따로 골라야 합니다.</p>';
     box.innerHTML = html; return;
@@ -1528,6 +1606,40 @@ function render(){
   updateDock();
 }
 
+/* ================= 15.5 광고 슬롯 ================= */
+var ADS = {};
+var AD_TEL = '031-8042-7051', AD_MAIL = 'master@chunghooa.com';
+function adCfg(k){
+  var c = (ADS && ADS[k]) || {};
+  return {enabled: c.enabled !== false, title: c.title||'', subtitle: c.subtitle||'', image_url: c.image_url||'', link_url: c.link_url||''};
+}
+function adHtml(k){
+  var c = adCfg(k);
+  if(!c.enabled) return '';
+  var tag = '<span class="adtag">AD</span>';
+  if(c.image_url){
+    var img = '<img src="'+esc(c.image_url)+'" alt="'+esc(c.title||'광고 배너')+'" loading="lazy">';
+    var body = c.link_url
+      ? '<a href="'+esc(c.link_url)+'" target="_blank" rel="noopener nofollow sponsored">'+img+'</a>'
+      : img;
+    return '<div class="ad ad-'+k+'">'+tag+body+'</div>';
+  }
+  var t = c.title || '배너 광고 문의';
+  var s = c.subtitle || ('진공오일·진공펌프 업체 광고를 모집합니다 · '+AD_TEL+' · '+AD_MAIL);
+  var href = c.link_url || ('mailto:'+AD_MAIL+'?subject='+encodeURIComponent('DaVACUUM 배너 광고 문의'));
+  return '<div class="ad ad-'+k+' ad-empty">'+tag
+    + '<a class="adbox" href="'+esc(href)+'"><b>'+esc(t)+'</b><span>'+esc(s)+'</span></a></div>';
+}
+function renderTopAd(){
+  var el = document.getElementById('adTop');
+  if(el) el.innerHTML = adHtml('top');
+}
+function applyAds(v){
+  ADS = (v && typeof v === 'object') ? v : {};
+  renderTopAd();
+  render();
+}
+
 /* ================= 16. 토스트 ================= */
 var toastEl = document.getElementById('toast'), toastT=null;
 function toast(msg){
@@ -1549,6 +1661,7 @@ function buildNav(){
   }).join('') + '<button class="bb more" type="button" data-brand-all="1">브랜드관 ›</button>';
 }
 buildNav();
+renderTopAd();
 
 fillMatchBrands(); fillMatchModels();
 
@@ -1898,6 +2011,7 @@ function loadSupabase(){
     (res[2] || []).forEach(function(r){ settings[r.key] = r.value; });
     applyNotice(settings.notice_popup);
     applySiteInfo(settings.site_info);
+    applyAds(settings.ad_slots);
     if(res[0] && res[0].length) applyRows(res[0], res[1]);
   });
 }
