@@ -216,6 +216,7 @@ main{max-width:1280px;margin:0 auto;padding:16px 14px 60px}
       <button type="button" data-tab="products" aria-current="true">📦 상품 관리<span class="n" id="nProducts"></span></button>
       <button type="button" data-tab="sellers">🏪 입점사 관리<span class="n" id="nSellers"></span></button>
       <button type="button" data-tab="offers">💰 판매처·가격<span class="n" id="nOffers"></span></button>
+      <button type="button" data-tab="orders">📦 주문 관리<span class="n" id="nOrders"></span></button>
       <button type="button" data-tab="settings">📢 팝업·기본설정</button>
     </nav>
   </div>
@@ -269,6 +270,22 @@ main{max-width:1280px;margin:0 auto;padding:16px 14px 60px}
       </div>
     </section>
 
+    <!-- ===== 주문 ===== -->
+    <section class="panel hidden" id="tab-orders">
+      <div class="ptop">
+        <h2>주문 관리</h2><span class="count" id="odCount"></span><div class="sp"></div>
+        <button class="btn" id="btnReloadOrders" type="button">↻ 새로고침</button>
+      </div>
+      <div class="pbody">
+        <p class="hint">사이트 ‘🛒 바로구매’로 접수된 자체 주문입니다. 상태를 바꾸면 바로 저장됩니다.</p>
+        <div class="toolbar">
+          <div class="grow"><input id="odSearch" type="search" placeholder="주문번호·주문자·연락처·상품명 검색"></div>
+          <div style="width:140px"><select id="odState"><option value="">전체 상태</option><option>접수</option><option>입금확인</option><option>배송중</option><option>완료</option><option>취소</option></select></div>
+        </div>
+        <div class="list" id="odList"><div class="empty">로그인 후 주문을 불러옵니다.</div></div>
+      </div>
+    </section>
+
     <!-- ===== 설정 ===== -->
     <section class="panel hidden" id="tab-settings">
       <div class="ptop"><h2>팝업·기본설정</h2><div class="sp"></div>
@@ -299,6 +316,12 @@ main{max-width:1280px;margin:0 auto;padding:16px 14px 60px}
             <h4 id="pvTitle">정식 오픈을 준비하고 있습니다</h4>
             <div class="bod" id="pvBody"></div>
           </div>
+        </div>
+
+        <div class="setcard">
+          <h3>입금 계좌 안내 (무통장입금)</h3>
+          <p class="hint" style="margin:-4px 0 10px">주문서에 표시될 계좌입니다. 비워 두면 “주문 접수 후 담당자가 입금계좌를 안내” 문구가 대신 나갑니다.</p>
+          <div class="field"><label for="bankText">계좌 정보</label><textarea id="bankText" rows="2" placeholder="예: 기업은행 000-000000-00-000 (예금주 청호솔루션)"></textarea></div>
         </div>
 
         <div class="setcard">
@@ -420,7 +443,7 @@ async function sb(path, opt){
 var REST = '/rest/v1/';
 
 /* ================= 상태 ================= */
-var state = { products:[], sellers:[], offers:[], settings:{}, tab:'products', pickId:'', loaded:false };
+var state = { products:[], sellers:[], offers:[], orders:[], settings:{}, tab:'products', pickId:'', loaded:false };
 var offerCount = {};
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]+/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -492,13 +515,15 @@ async function loadAll(){
     sb(REST + 'products?select=*&order=sort_order.asc,id.asc'),
     sb(REST + 'sellers?select=*&order=created_at.asc'),
     sb(REST + 'offers?select=*&order=price.asc'),
-    sb(REST + 'site_settings?select=*')
+    sb(REST + 'site_settings?select=*'),
+    sb(REST + 'orders?select=*&order=created_at.desc')
   ]);
   state.products = res[0].data || [];
   state.sellers = res[1].data || [];
   state.offers = res[2].data || [];
   state.settings = {};
   (res[3].data || []).forEach(function(r){ state.settings[r.key] = r.value; });
+  state.orders = res[4].data || [];
 
   offerCount = {};
   state.offers.forEach(function(o){ offerCount[o.product_id] = (offerCount[o.product_id]||0) + 1; });
@@ -518,12 +543,13 @@ function switchTab(name){
   document.querySelectorAll('#tabs button').forEach(function(b){
     b.setAttribute('aria-current', String(b.getAttribute('data-tab') === name));
   });
-  ['products','sellers','offers','settings'].forEach(function(k){
+  ['products','sellers','offers','orders','settings'].forEach(function(k){
     document.getElementById('tab-' + k).classList.toggle('hidden', k !== name);
   });
   if(name === 'products') renderProducts();
   if(name === 'sellers') renderSellers();
   if(name === 'offers') renderOffersTab();
+  if(name === 'orders') renderOrders();
   if(name === 'settings') renderSettings();
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -966,6 +992,96 @@ function openOfferForm(o){
 }
 document.getElementById('btnNewOffer').addEventListener('click', function(){ if(state.pickId) openOfferForm(null); });
 
+/* ================= 주문 ================= */
+var OD_ST = {'접수':'', '입금확인':'on', '배송중':'blue', '완료':'on', '취소':'off'};
+function odDate(s){ try{ return new Date(s).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+function filteredOrders(){
+  var q = document.getElementById('odSearch').value.trim().toLowerCase();
+  var st = document.getElementById('odState').value;
+  return state.orders.filter(function(o){
+    if(st && o.status !== st) return false;
+    if(!q) return true;
+    var hay = [o.order_no,o.buyer_name,o.phone,o.company,o.pay_method,o.address,(o.items||[]).map(function(x){return x.name;}).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) > -1;
+  });
+}
+function renderOrders(){
+  var list = document.getElementById('odList');
+  var rows = filteredOrders();
+  document.getElementById('odCount').textContent = rows.length + ' / ' + state.orders.length + '건';
+  var newN = state.orders.filter(function(o){ return o.status === '접수'; }).length;
+  document.getElementById('nOrders').textContent = newN ? newN : '';
+  if(!rows.length){ list.innerHTML = '<div class="empty">' + (state.orders.length ? '조건에 맞는 주문이 없습니다.' : '아직 접수된 주문이 없습니다.') + '</div>'; return; }
+  list.innerHTML = rows.map(function(o){
+    var items = o.items || [];
+    var t1 = items.length ? (items[0].name + (items.length > 1 ? ' 외 ' + (items.length-1) + '종' : '')) : '';
+    return '<div class="li">'
+      + '<span class="th" style="font-size:15px;font-weight:900;color:var(--blue);background:var(--blue-soft)">' + esc((o.buyer_name||'?').slice(0,1)) + '</span>'
+      + '<div class="main"><div class="nm">' + esc(o.order_no) + ' <span class="pill ' + (OD_ST[o.status]||'') + '">' + esc(o.status) + '</span></div>'
+      + '<div class="mt"><b>' + esc(o.buyer_name) + '</b><span>' + esc(o.phone||'') + '</span><span>' + esc(o.pay_method||'') + '</span>'
+      + '<b style="color:var(--ink)">' + nf(o.total) + '원</b><span>' + esc(t1) + '</span><span>' + odDate(o.created_at) + '</span></div></div>'
+      + '<div class="act"><button class="btn" data-oview="' + o.id + '" type="button">상세</button></div></div>';
+  }).join('');
+}
+function openOrderDetail(o){
+  var items = (o.items||[]).map(function(x){
+    return '<div class="rowline"><div class="k">' + esc(x.name) + ' × ' + x.qty + '</div><div class="v">' + nf(x.amount) + '원</div></div>';
+  }).join('');
+  var stOpts = ['접수','입금확인','배송중','완료','취소'].map(function(s){ return '<option' + (o.status===s?' selected':'') + '>' + s + '</option>'; }).join('');
+  document.getElementById('modalTitle').textContent = '주문 ' + o.order_no;
+  document.getElementById('modalBody').innerHTML =
+      '<div class="rowline"><div class="k">주문일시</div><div class="v">' + odDate(o.created_at) + '</div></div>'
+    + '<div class="rowline"><div class="k">상태</div><div class="v"><select id="odStatus" style="height:34px;border:1px solid var(--line2);border-radius:8px;padding:0 8px;background:var(--surface)">' + stOpts + '</select></div></div>'
+    + '<div class="rowline"><div class="k">주문자</div><div class="v">' + esc(o.buyer_name) + '</div></div>'
+    + '<div class="rowline"><div class="k">연락처</div><div class="v">' + esc(o.phone||'-') + '</div></div>'
+    + (o.email ? '<div class="rowline"><div class="k">이메일</div><div class="v">' + esc(o.email) + '</div></div>' : '')
+    + '<div class="rowline"><div class="k">배송지</div><div class="v" style="max-width:70%;text-align:right">' + esc(o.address||'-') + '</div></div>'
+    + '<div class="rowline"><div class="k">결제 방식</div><div class="v">' + esc(o.pay_method) + '</div></div>'
+    + (o.biz_no ? '<div class="rowline"><div class="k">사업자번호</div><div class="v">' + esc(o.biz_no) + '</div></div>' : '')
+    + (o.invoice_email ? '<div class="rowline"><div class="k">계산서 메일</div><div class="v">' + esc(o.invoice_email) + '</div></div>' : '')
+    + '<div class="rowline"><div class="k">요청사항</div><div class="v" style="max-width:70%;text-align:right">' + esc(o.memo||'-') + '</div></div>'
+    + '<h4 style="margin:14px 0 2px;font-size:12px;font-weight:900;color:var(--ink3)">주문 품목</h4>' + items
+    + '<div class="rowline"><div class="k">공급가액</div><div class="v">' + nf(o.supply) + '원</div></div>'
+    + '<div class="rowline"><div class="k">부가세</div><div class="v">' + nf(o.vat) + '원</div></div>'
+    + '<div class="rowline"><div class="k">배송비</div><div class="v">' + (o.shipping ? nf(o.shipping)+'원' : '무료') + '</div></div>'
+    + '<div class="rowline"><div class="k"><b>합계</b></div><div class="v"><b>' + nf(o.total) + '원</b></div></div>'
+    + '<div class="field" style="margin-top:12px"><label for="odMemo2">관리자 메모</label><textarea id="odMemo2" rows="2" placeholder="입금확인일·송장번호 등">' + esc(o.admin_memo||'') + '</textarea></div>';
+  document.getElementById('modalFoot').innerHTML = '<button class="btn danger" id="odDel" type="button">삭제</button><div style="flex:1"></div><button class="btn" id="mCancel" type="button">닫기</button><button class="btn pri" id="odSave" type="button">저장</button>';
+  document.getElementById('mCancel').onclick = closeModal;
+  document.getElementById('odSave').onclick = async function(){
+    this.disabled = true; this.textContent = '저장 중…';
+    try{
+      var stv = document.getElementById('odStatus').value;
+      var mm = document.getElementById('odMemo2').value.trim();
+      await sb(REST + 'orders?id=eq.' + o.id, {method:'PATCH', json:{status:stv, admin_memo:mm, updated_at:new Date().toISOString()}, prefer:'return=minimal'});
+      o.status = stv; o.admin_memo = mm;
+      closeModal(); renderOrders(); toast('주문 상태를 저장했습니다.');
+    }catch(err){ toast('저장 실패: ' + err.message); this.disabled = false; this.textContent = '저장'; }
+  };
+  document.getElementById('odDel').onclick = async function(){
+    if(!confirm('주문 ' + o.order_no + '을(를) 삭제할까요?\n삭제 후에는 되돌릴 수 없습니다.')) return;
+    try{
+      await sb(REST + 'orders?id=eq.' + o.id, {method:'DELETE', prefer:'return=minimal'});
+      state.orders = state.orders.filter(function(x){ return x.id !== o.id; });
+      closeModal(); renderOrders(); toast('주문을 삭제했습니다.');
+    }catch(err){ toast('삭제 실패: ' + err.message); }
+  };
+  openModal();
+}
+document.getElementById('odList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-oview]'); if(!b) return;
+  var o = state.orders.filter(function(x){ return x.id === b.getAttribute('data-oview'); })[0];
+  if(o) openOrderDetail(o);
+});
+document.getElementById('odSearch').addEventListener('input', renderOrders);
+document.getElementById('odState').addEventListener('change', renderOrders);
+document.getElementById('btnReloadOrders').addEventListener('click', async function(){
+  var b = this; b.disabled = true; b.textContent = '불러오는 중…';
+  try{ var r = await sb(REST + 'orders?select=*&order=created_at.desc'); state.orders = r.data || []; renderOrders(); toast('주문을 새로 불러왔습니다.'); }
+  catch(err){ toast('불러오기 실패: ' + err.message); }
+  finally{ b.disabled = false; b.textContent = '↻ 새로고침'; }
+});
+
 /* ================= 설정 ================= */
 var st = {enabled:true};
 var AD_META = [
@@ -1044,6 +1160,8 @@ function renderSettings(){
   document.getElementById('siPhone').value = si.phone || '';
   document.getElementById('siEmail').value = si.email || '';
   document.getElementById('siCompany').value = si.company || '';
+  var bk = setting('bank_info', {});
+  document.getElementById('bankText').value = (typeof bk === 'string' ? bk : (bk.text || ''));
   renderAdSlots();
   var s = sesGet();
   document.getElementById('accEmail').textContent = (s && s.email) || CFG.adminEmail;
@@ -1075,6 +1193,7 @@ document.getElementById('btnSaveSettings').addEventListener('click', async funct
     email: document.getElementById('siEmail').value.trim(),
     company: document.getElementById('siCompany').value.trim()
   };
+  var bank = { text: document.getElementById('bankText').value.trim() };
   var ads = {};
   AD_META.forEach(function(m){
     ads[m.k] = {
@@ -1089,9 +1208,10 @@ document.getElementById('btnSaveSettings').addEventListener('click', async funct
     await sb(REST + 'site_settings', {method:'POST',
       json:[{key:'notice_popup', value:notice, updated_at:new Date().toISOString()},
             {key:'site_info', value:info, updated_at:new Date().toISOString()},
+            {key:'bank_info', value:bank, updated_at:new Date().toISOString()},
             {key:'ad_slots', value:ads, updated_at:new Date().toISOString()}],
       prefer:'resolution=merge-duplicates,return=minimal'});
-    state.settings.notice_popup = notice; state.settings.site_info = info; state.settings.ad_slots = ads;
+    state.settings.notice_popup = notice; state.settings.site_info = info; state.settings.bank_info = bank; state.settings.ad_slots = ads;
     toast('설정을 저장했습니다. 사이트에 바로 반영됩니다.');
   }catch(err){ toast('저장 실패: ' + err.message); }
   finally{ btn.disabled = false; btn.textContent = '설정 저장'; }
@@ -1139,7 +1259,7 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && docum
 
 /* ================= 시작 ================= */
 function renderAll(){
-  renderProducts(); renderSellers(); renderOffersTab(); renderSettings();
+  renderProducts(); renderSellers(); renderOffersTab(); renderOrders(); renderSettings();
 }
 (async function boot(){
   var s = sesGet();

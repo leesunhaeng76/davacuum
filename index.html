@@ -237,6 +237,51 @@ a{color:inherit;text-decoration:none}
   color:var(--on-blue);font-size:12px;font-weight:800;white-space:nowrap
 }
 .row .pr .add.in{background:var(--surface);color:var(--blue)}
+.row .pr .buy{flex:0 0 auto;height:34px;padding:0 11px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:11.5px;font-weight:900;white-space:nowrap}
+.row .pr .buy:active{transform:scale(.99)}
+@media (max-width:400px){.row .pr{gap:6px}.row .pr .add,.row .pr .buy{height:33px;padding:0 8px;font-size:11px}}
+
+/* ============ 자체 주문서 ============ */
+.cta.buy{background:var(--green)}
+.stbl .srow a.pk{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.stbl .srow .pk.buy{border-color:var(--green);background:var(--green);color:#fff}
+.osec{margin-top:15px}
+.osec h3{margin:0 0 7px;font-size:12.5px;font-weight:900;color:var(--ink)}
+.opay{display:flex;gap:7px;flex-wrap:wrap}
+.opay label{display:flex;align-items:center;gap:6px;flex:1 1 46%;min-width:138px;padding:10px 11px;border:1px solid var(--line2);border-radius:8px;font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer}
+.opay label:has(input:checked){border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.opay input{accent-color:var(--blue);width:16px;height:16px;flex:0 0 auto}
+.obank{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--surface2);border:1px dashed var(--line2);font-size:12px;line-height:1.65;color:var(--ink2)}
+.obank b{color:var(--ink);font-weight:900}
+.ohint{font-size:10.5px;color:var(--ink3);margin:7px 0 0;line-height:1.65}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:430px){.ogrid{grid-template-columns:1fr}}
+.of{display:block}
+.of>span{display:block;font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:4px}
+.of input,.of textarea{width:100%;border:1px solid var(--line2);border-radius:8px;background:var(--surface);padding:9px 10px;font:inherit;font-size:12.5px;color:var(--ink);outline:0}
+.of textarea{resize:vertical;line-height:1.55}
+.of input:focus,.of textarea:focus{border-color:var(--blue);box-shadow:var(--focus)}
+.oitem{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.oitem .th{flex:0 0 46px;width:46px;height:46px;border:1px solid var(--line);border-radius:6px;background:var(--thumb);display:grid;place-items:center;overflow:hidden}
+.oitem .th img{width:100%;height:100%;object-fit:contain;padding:2px}
+.oitem .mm{flex:1;min-width:0}
+.oitem .nm{font-size:12px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.oitem .pr2{font-size:10.5px;color:var(--ink3);margin-top:2px}
+.oitem .stp{display:flex;align-items:center;gap:2px}
+.oitem .stp button{width:26px;height:26px;border:1px solid var(--line2);border-radius:6px;background:var(--surface);font-weight:900;color:var(--ink2)}
+.oitem .stp span{min-width:22px;text-align:center;font-family:var(--mono);font-size:12px;font-weight:800}
+.oitem .amt{font-family:var(--mono);font-size:12.5px;font-weight:800;text-align:right;min-width:66px}
+.oitem .amt em{font-style:normal;font-size:9.5px;font-weight:600;margin-left:1px}
+.ofoot{margin-top:14px}
+.ofoot .oc,.donebox .oc{width:100%;height:50px;border-radius:10px;background:var(--green);color:#fff;font-size:15px;font-weight:900}
+.ofoot .oc:disabled{opacity:.55}
+.donebox{text-align:center;padding:14px 4px 4px}
+.donebox .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:26px;font-weight:900}
+.donebox h3{margin:0 0 4px;font-size:18px;font-weight:900}
+.donebox .no{font-family:var(--mono);font-size:17px;font-weight:900;color:var(--blue);letter-spacing:.02em;margin:4px 0 10px}
+.donebox .sum{font-size:12.5px;color:var(--ink2);line-height:1.75}
+.donebox .bk{margin:12px 0;padding:11px 12px;border-radius:9px;background:var(--surface2);border:1px solid var(--line);font-size:12px;line-height:1.7;text-align:left;color:var(--ink2)}
+.donebox .bk b{color:var(--ink)}
 @keyframes flash{0%{background:var(--blue-soft)}100%{background:transparent}}
 .row.flash{animation:flash 1s ease}
 
@@ -669,8 +714,61 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
     <div class="ph"><h2 id="qttl">견적 바구니</h2><span class="badge">참고 금액</span><button class="x" type="button" data-close aria-label="닫기">✕</button></div>
     <div class="pb">
       <div id="quoteBody"></div>
+      <button class="cta buy" type="button" id="quoteBuy">🛒 담은 품목 바로 구매</button>
       <a class="cta" id="quoteMail" href="mailto:master@chunghooa.com?subject=DaVACUUM%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">담은 품목으로 견적서 요청하기</a>
       <p class="fine">주문·결제는 이루어지지 않습니다. 버튼을 누르면 담은 품목이 메일로 정리됩니다. 전화 문의 <a href="tel:03180427051" style="color:inherit;text-decoration:underline">031-8042-7051</a> · <a href="mailto:master@chunghooa.com" style="color:inherit;text-decoration:underline">master@chunghooa.com</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- 바로 구매 주문서 -->
+<div class="sheet" id="sheetOrder" aria-hidden="true">
+  <div class="bd" data-close></div>
+  <div class="pnl" role="dialog" aria-modal="true" aria-labelledby="ottl">
+    <div class="grab"></div>
+    <div class="ph"><h2 id="ottl">🛒 바로 구매</h2><span class="badge">자체 주문</span><button class="x" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="pb">
+      <div id="ordForm">
+        <div id="ordItems"></div>
+        <div class="qsum" id="ordSum"></div>
+        <div class="osec">
+          <h3>결제 방식</h3>
+          <div class="opay" id="ordPay">
+            <label><input type="radio" name="opay" value="무통장입금" checked><span>무통장입금</span></label>
+            <label><input type="radio" name="opay" value="세금계산서 후불(협의)"><span>세금계산서 후불(협의)</span></label>
+          </div>
+          <div class="obank" id="ordBank"></div>
+          <p class="ohint">카드 결제는 가격비교의 판매처 <b>구매 ↗</b>로 해당 몰에서 바로 결제하시면 됩니다.</p>
+        </div>
+        <div class="osec">
+          <h3>주문자 정보</h3>
+          <div class="ogrid">
+            <label class="of"><span>주문자 / 회사명 *</span><input id="ordName" type="text" autocomplete="name" placeholder="홍길동 / 청호솔루션"></label>
+            <label class="of"><span>연락처 *</span><input id="ordPhone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+            <label class="of"><span>이메일</span><input id="ordEmail" type="email" autocomplete="email" placeholder="name@company.com"></label>
+          </div>
+        </div>
+        <div class="osec" id="ordTax" hidden>
+          <h3>세금계산서 정보</h3>
+          <div class="ogrid">
+            <label class="of"><span>사업자등록번호 *</span><input id="ordBiz" type="text" inputmode="numeric" placeholder="134-20-46651"></label>
+            <label class="of"><span>계산서 수신 이메일 *</span><input id="ordBill" type="email" placeholder="tax@company.com"></label>
+          </div>
+        </div>
+        <div class="osec">
+          <h3>배송지</h3>
+          <label class="of"><span>주소 *</span><textarea id="ordAddr" rows="2" placeholder="우편번호, 주소, 상세주소"></textarea></label>
+        </div>
+        <div class="osec">
+          <h3>요청사항</h3>
+          <label class="of"><span>배송·세금계산서 요청</span><textarea id="ordMemo" rows="2" placeholder="예: 오전 배송 요청, 납기 문의"></textarea></label>
+        </div>
+        <p class="fine">주문 접수 후 담당자가 확인하여 연락드립니다. 문의 <a href="tel:03180427051">031-8042-7051</a></p>
+      </div>
+      <div id="ordDone" hidden></div>
+      <div class="ofoot" id="ordFoot">
+        <button class="oc" type="button" id="ordSubmit">주문 접수하기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1182,7 +1280,9 @@ function sellerBlock(p){
       + '<div class="ship'+(free?' free':'')+'">'+(free?'무료':wonW(s.ship))+'</div>'
       + '<div class="n tot">'+wonW(s.p+s.ship)+'</div>'
       + '<div class="pay">'+esc(s.pay)+'</div>'
-      + '<button class="pk'+(isQ?' on':'')+'" type="button" data-add="'+p.id+'">'+(isQ?'담김':'담기')+'</button>'
+      + (s.u
+          ? '<a class="pk buy" href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.n)+'에서 구매">구매 ↗</a>'
+          : '<button class="pk'+(isQ?' on':'')+'" type="button" data-add="'+p.id+'">'+(isQ?'담김':'담기')+'</button>')
       + '</div>';
   }).join('');
   return '<div class="stbl" id="sl-'+p.id+'"'+(opened[p.id]?'':' hidden')+'>'
@@ -1215,6 +1315,7 @@ function rowHtml(p, idx){
     +   '<div class="pcol"><span class="lb">최저가</span><span class="num">'+(pm>0?(won(pm)+'<em>원</em>'):'문의')+'</span>'
     +     '<div class="ship">'+(pm>0?saleLine(p):'판매처 가격 준비 중')+'</div></div>'
     +   '<button class="add'+(inQ?' in':'')+'" type="button" data-add="'+p.id+'">'+(inQ?'담김 '+quote[p.id]:'견적담기')+'</button>'
+    +   (pm>0 ? '<button class="buy" type="button" data-buy="'+p.id+'">🛒 바로 구매</button>' : '')
     + '</div>'
     + '</article>'
     + sellerBlock(p);
@@ -1366,14 +1467,14 @@ function refreshRow(id){
 
 function buildQuote(){
   var ids = quoteIds(), body = document.getElementById('quoteBody');
-  var cta = document.querySelector('#sheetQuote .cta'), fine = document.querySelector('#sheetQuote .fine');
+  var cta = document.querySelectorAll('#sheetQuote .cta'), fine = document.querySelector('#sheetQuote .fine');
   if(!ids.length){
     body.innerHTML = '<div class="empty" style="padding:34px 8px"><b>아직 담긴 품목이 없습니다.</b><br>상품의 <b>견적담기</b>를 눌러 보세요.</div>';
-    if(cta) cta.style.display='none';
+    cta.forEach(function(c){ c.style.display='none'; });
     if(fine) fine.style.display='none';
     return;
   }
-  if(cta) cta.style.display='';
+  cta.forEach(function(c){ c.style.display=''; });
   if(fine) fine.style.display='';
   var items = ids.map(function(id){
     var p = byId[id], q = quote[id];
@@ -1386,13 +1487,15 @@ function buildQuote(){
       + '<div class="rw"><div class="stp"><button type="button" data-dec="'+id+'" aria-label="수량 줄이기"'+(q<=1?' disabled':'')+'>−</button><span>'+q+'</span><button type="button" data-inc="'+id+'" aria-label="수량 늘리기">+</button></div>'
       + '<span class="amt">'+won(priceMin(p)*q)+'<em>원</em></span></div></div></div>';
   }).join('');
-  var sum = quoteSum(), vat = Math.round(sum*0.1);
+  var sum = quoteSum();
+  var supply = Math.round(sum / 1.1), vat = sum - supply;
   body.innerHTML = items
     + '<div class="qsum">'
-    + '<div class="r"><span>공급가액 (VAT 별도)</span><b>'+wonW(sum)+'</b></div>'
+    + '<div class="r"><span>상품 금액 (VAT 포함)</span><b>'+wonW(sum)+'</b></div>'
+    + '<div class="r"><span>공급가액</span><b>'+wonW(supply)+'</b></div>'
     + '<div class="r"><span>부가세 (10%)</span><b>'+wonW(vat)+'</b></div>'
     + '<div class="r"><span>배송비</span><b>별도 견적</b></div>'
-    + '<div class="r tot"><span>합계 (VAT 포함)</span><b>'+won(sum+vat)+'<em>원</em></b></div>'
+    + '<div class="r tot"><span>합계 (VAT 포함)</span><b>'+won(sum)+'<em>원</em></b></div>'
     + '</div>'
     + '<p class="qnote">'+ids.length+'종 · 수량 '+quoteQty()+'개 · 참고 금액입니다. 실제 견적서에는 판매처·납기·배송비가 반영됩니다.</p>';
 }
@@ -1774,6 +1877,7 @@ elRows.addEventListener('click', function(e){
     if(blk) blk.hidden = !opened[id];
     return;
   }
+  if((t = e.target.closest('[data-buy]'))){ openOrder([{id:t.getAttribute('data-buy'), qty:1}], 'card'); return; }
   if((t = e.target.closest('[data-add]'))){ addQuote(t.getAttribute('data-add')); return; }
   if((t = e.target.closest('[data-wish]'))){
     var wid = t.getAttribute('data-wish');
@@ -1827,6 +1931,11 @@ document.getElementById('quoteBody').addEventListener('click', function(e){
   if((t = e.target.closest('[data-inc]'))){ var id=t.getAttribute('data-inc'); setQty(id, (quote[id]||0)+1); return; }
   if((t = e.target.closest('[data-dec]'))){ var id2=t.getAttribute('data-dec'); setQty(id2, (quote[id2]||0)-1); return; }
   if((t = e.target.closest('[data-rmq]'))){ removeQuote(t.getAttribute('data-rmq')); return; }
+});
+document.getElementById('quoteBuy').addEventListener('click', function(){
+  var items = quoteIds().map(function(id){ return {id:id, qty:quote[id]}; });
+  if(!items.length){ toast('견적함에 담긴 품목이 없습니다.'); return; }
+  openOrder(items, 'quote');
 });
 
 /* 비교 */
@@ -1953,7 +2062,7 @@ function applyRows(rows, offers){
     var ofs = byPid[row.id];
     if(ofs && ofs.length){
       p.sellers = ofs.map(function(o){
-        return {n:o.seller_name, p:o.price, ship:(o.shipping||0), pay:(o.delivery_note||'카드·현금'),
+        return {n:o.seller_name, p:o.price, ship:(o.shipping||0), pay:(o.delivery_note||'카드·현금'), u:(o.url||''),
                 mk:(/공식/.test(o.seller_name) ? '공식' : (/B2B/i.test(o.seller_name) ? 'B2B' : ''))};
       });
     }else{
@@ -2012,9 +2121,155 @@ function loadSupabase(){
     applyNotice(settings.notice_popup);
     applySiteInfo(settings.site_info);
     applyAds(settings.ad_slots);
+    var bi = settings.bank_info;
+    BANKINFO = bi ? (typeof bi === 'string' ? bi : (bi.text || '')) : '';
     if(res[0] && res[0].length) applyRows(res[0], res[1]);
   });
 }
+
+/* ================= 19-b. 자체 바로구매 주문서 ================= */
+var BANKINFO = '';
+var ORD = { items:[], pay:'무통장입금', from:'' };
+
+function ordPrice(p){ var m = priceMin(p); return isFinite(m) ? m : 0; }
+function ordTotals(){
+  var total = 0, ship = 0;
+  ORD.items.forEach(function(it){
+    var p = byId[it.id]; if(!p) return;
+    total += ordPrice(p) * it.qty;
+    var b = bestSeller(p);
+    if(b && (b.ship||0) > ship) ship = b.ship;
+  });
+  var supply = Math.round(total / 1.1);
+  var vat = total - supply;
+  return {supply:supply, vat:vat, ship:ship, total:total+ship, goods:total};
+}
+function resetOrderFields(){
+  ['ordName','ordPhone','ordEmail','ordBiz','ordBill','ordAddr','ordMemo'].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.value = '';
+  });
+}
+function openOrder(items, from){
+  var list = (items||[]).filter(function(it){ return byId[it.id] && ordPrice(byId[it.id]) > 0; });
+  if(!list.length){ toast('가격이 등록되지 않은 상품입니다. 031-8042-7051로 문의해 주세요.'); return; }
+  ORD.items = list.map(function(it){ return {id:it.id, qty:Math.max(1, Number(it.qty)||1)}; });
+  ORD.pay = '무통장입금';
+  ORD.from = from || '';
+  resetOrderFields();
+  buildOrder();
+  openSheet('order');
+}
+function buildOrder(){
+  if(!ORD.items.length) return;
+  document.getElementById('ordItems').innerHTML = ORD.items.map(function(it){
+    var p = byId[it.id], pr = ordPrice(p);
+    return '<div class="oitem">'+thumb(p,'th')
+      + '<div class="mm"><div class="nm">'+esc(p.name)+'</div><div class="pr2">'+wonW(pr)+'원 · 공급가</div></div>'
+      + '<div class="stp"><button type="button" data-odec="'+it.id+'" aria-label="수량 줄이기"'+(it.qty<=1?' disabled':'')+'>−</button><span>'+it.qty+'</span><button type="button" data-oinc="'+it.id+'" aria-label="수량 늘리기">+</button></div>'
+      + '<div class="amt">'+won(pr*it.qty)+'<em>원</em></div></div>';
+  }).join('');
+  var t = ordTotals();
+  document.getElementById('ordSum').innerHTML =
+      '<div class="r"><span>상품 금액 (VAT 포함)</span><b>'+wonW(t.goods)+'원</b></div>'
+    + '<div class="r"><span>공급가액</span><b>'+wonW(t.supply)+'원</b></div>'
+    + '<div class="r"><span>부가세 (10%)</span><b>'+wonW(t.vat)+'원</b></div>'
+    + '<div class="r"><span>배송비</span><b>'+(t.ship>0?wonW(t.ship)+'원':'무료')+'</b></div>'
+    + '<div class="r tot"><span>합계</span><b>'+won(t.total)+'<em>원</em></b></div>';
+  document.getElementById('ordBank').innerHTML = BANKINFO
+    ? '<b>입금 계좌</b><br>'+esc(BANKINFO)
+    : '주문 접수 후 담당자(<b>031-8042-7051</b>)가 입금계좌를 안내해 드립니다.';
+  document.getElementById('ordForm').hidden = false;
+  document.getElementById('ordDone').hidden = true;
+  document.getElementById('ordFoot').hidden = false;
+  document.getElementById('ordTax').hidden = ORD.pay.indexOf('세금계산서') < 0;
+  document.querySelectorAll('#ordPay input').forEach(function(r){ r.checked = (r.value === ORD.pay); });
+}
+document.getElementById('ordItems').addEventListener('click', function(e){
+  var inc = e.target.closest('[data-oinc]'), dec = e.target.closest('[data-odec]');
+  if(!inc && !dec) return;
+  var id = (inc||dec).getAttribute(inc ? 'data-oinc' : 'data-odec');
+  var it = ORD.items.filter(function(x){ return x.id === id; })[0];
+  if(!it) return;
+  it.qty = Math.max(1, it.qty + (inc ? 1 : -1));
+  buildOrder();
+});
+document.getElementById('ordPay').addEventListener('change', function(e){
+  if(!e.target || e.target.name !== 'opay') return;
+  ORD.pay = e.target.value;
+  document.getElementById('ordTax').hidden = ORD.pay.indexOf('세금계산서') < 0;
+});
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function makeOrderNo(){
+  var d = new Date();
+  var ymd = '' + d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate());
+  var cs = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
+  for(var i=0;i<4;i++) r += cs.charAt(Math.floor(Math.random()*cs.length));
+  return 'DV-' + ymd + '-' + r;
+}
+function showOrderDone(no, d){
+  document.getElementById('ordForm').hidden = true;
+  document.getElementById('ordFoot').hidden = true;
+  var el = document.getElementById('ordDone');
+  el.hidden = false;
+  var bank = BANKINFO ? '<b>입금 계좌</b><br>'+esc(BANKINFO) : '담당자(<b>031-8042-7051</b>)가 입금계좌를 안내해 드립니다.';
+  el.innerHTML = '<div class="donebox"><div class="ic">✓</div><h3>주문이 접수되었습니다</h3>'
+    + '<div class="no">'+esc(no)+'</div>'
+    + '<div class="sum">'+d.items.map(function(x){ return esc(x.name)+' × '+x.qty; }).join('<br>')+'</div>'
+    + '<div class="bk">결제 방식 <b>'+esc(d.pay_method)+'</b><br>합계 <b>'+won(d.total)+'원</b> (VAT 포함)<br>'+bank+'</div>'
+    + '<p class="ohint">담당자가 확인 후 연락드립니다. 문의 031-8042-7051</p>'
+    + '<button class="oc" type="button" data-odone>확인</button></div>';
+}
+document.getElementById('ordDone').addEventListener('click', function(e){
+  if(e.target.closest('[data-odone]')) closeSheet();
+});
+document.getElementById('ordSubmit').addEventListener('click', async function(){
+  var btn = this;
+  var tax = ORD.pay.indexOf('세금계산서') >= 0;
+  var name = document.getElementById('ordName').value.trim();
+  var phone = document.getElementById('ordPhone').value.trim();
+  var email = document.getElementById('ordEmail').value.trim();
+  var addr = document.getElementById('ordAddr').value.trim();
+  var memo = document.getElementById('ordMemo').value.trim();
+  var biz = document.getElementById('ordBiz').value.trim();
+  var bill = document.getElementById('ordBill').value.trim();
+  if(!ORD.items.length){ toast('주문할 품목이 없습니다.'); return; }
+  if(!name){ toast('주문자/회사명을 입력해 주세요.'); return; }
+  if(!phone){ toast('연락처를 입력해 주세요.'); return; }
+  if(!addr){ toast('배송지 주소를 입력해 주세요.'); return; }
+  if(tax && !biz){ toast('사업자등록번호를 입력해 주세요.'); return; }
+  if(tax && !bill){ toast('세금계산서 수신 이메일을 입력해 주세요.'); return; }
+  var t = ordTotals();
+  if(!t.supply){ toast('주문 금액이 없습니다.'); return; }
+  var payload = {
+    order_no: makeOrderNo(),
+    buyer_name: name, company: name, phone: phone, email: email, address: addr,
+    biz_no: biz, invoice_email: bill, pay_method: ORD.pay, memo: memo,
+    items: ORD.items.map(function(it){ var p = byId[it.id], pr = ordPrice(p);
+      return {id:it.id, name:p.name, qty:it.qty, price:pr, amount:pr*it.qty}; }),
+    supply: t.supply, vat: t.vat, shipping: t.ship, total: t.total
+  };
+  btn.disabled = true; btn.textContent = '접수 중…';
+  try{
+    var r = await fetch(SB.url + '/rest/v1/orders', {
+      method:'POST',
+      headers:{'apikey':SB.key, 'Content-Type':'application/json', 'Prefer':'return=minimal'},
+      body: JSON.stringify(payload)
+    });
+    if(!r.ok){
+      var m = '';
+      try{ var d = await r.json(); m = d.message || d.hint || ''; }catch(e){}
+      throw new Error(m || ('HTTP ' + r.status));
+    }
+    showOrderDone(payload.order_no, payload);
+    if(ORD.from === 'quote'){
+      ORD.items.slice().forEach(function(it){ if(quote[it.id]) removeQuote(it.id); });
+    }
+  }catch(err){
+    toast('주문 접수 실패: ' + err.message);
+  }finally{
+    btn.disabled = false; btn.textContent = '주문 접수하기';
+  }
+});
 
 /* ================= 20. 시작 ================= */
 render();
