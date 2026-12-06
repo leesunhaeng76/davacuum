@@ -553,7 +553,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
   <main class="main">
     <div class="notice">
       <b>시안</b>
-      <span>화면 구성용 프로토타입입니다. 표기된 가격·배송비·판매처·재고는 모두 <b>샘플 데이터</b>이며 실제 시세가 아닙니다.</span>
+      <span>표기된 가격·배송비·판매처는 관리자 페이지에 등록된 기준이며, 실제 판매처 시세와 다를 수 있습니다.</span>
     </div>
 
     <div class="listhead">
@@ -635,7 +635,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
   <div class="bd" data-close></div>
   <div class="pnl" role="dialog" aria-modal="true" aria-labelledby="qttl">
     <div class="grab"></div>
-    <div class="ph"><h2 id="qttl">견적 바구니</h2><span class="badge">샘플 금액</span><button class="x" type="button" data-close aria-label="닫기">✕</button></div>
+    <div class="ph"><h2 id="qttl">견적 바구니</h2><span class="badge">참고 금액</span><button class="x" type="button" data-close aria-label="닫기">✕</button></div>
     <div class="pb">
       <div id="quoteBody"></div>
       <a class="cta" id="quoteMail" href="mailto:master@chunghooa.com?subject=DaVACUUM%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">담은 품목으로 견적서 요청하기</a>
@@ -1040,10 +1040,14 @@ function fallbackSvg(p){
     + '<rect x="66" y="64" width="14" height="5" rx="2" fill="'+c+'"/>'
     + '</svg>';
 }
+function imgSrc(p){
+  if(!p.img) return '';
+  return /^https?:/i.test(p.img) ? p.img : 'img/'+p.img+'.webp';
+}
 function thumb(p, cls){
   var has = !!p.img;
   return '<span class="'+(cls||'thumb')+(has?'':' noimg')+'">'
-    + (has ? '<img src="img/'+p.img+'.webp" alt="'+esc(p.name)+'" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')">' : '')
+    + (has ? '<img src="'+esc(imgSrc(p))+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')">' : '')
     + fallbackSvg(p) + '</span>';
 }
 
@@ -1070,13 +1074,13 @@ function saleLine(p){
 
 function specLine(p){
   if(p.cat==='oil'){
-    var per = Math.round(priceMin(p)/p.vol);
-    return [baseLabel(p.base), 'ISO VG '+p.vis, (p.vol+'L'), '증기압 '+p.vapor+' Torr', 'L당 '+wonW(per)].join(' <span style="color:var(--line2)">/</span> ');
+    var per = (p.vol>0 && p.price>0) ? Math.round(priceMin(p)/p.vol) : 0;
+    return [baseLabel(p.base||'광유'), (p.vis?('ISO VG '+p.vis):''), (p.vol?p.vol+'L':''), (p.vapor?('증기압 '+p.vapor+' Torr'):''), (per>0?('L당 '+wonW(per)):'')].filter(Boolean).join(' <span style="color:var(--line2)">/</span> ');
   }
   if(p.cat==='pump'){
-    return [esc(p.sub), won(p.speed)+' L/min', p.vac+' Torr', p.kw+' kW', esc(p.power)].join(' <span style="color:var(--line2)">/</span> ');
+    return [esc(p.sub||'진공펌프'), (p.speed?won(p.speed)+' L/min':''), (p.vac?p.vac+' Torr':''), (p.kw?p.kw+' kW':''), esc(p.power||'')].filter(Boolean).join(' <span style="color:var(--line2)">/</span> ');
   }
-  return [(p.kind==='mist'?'오일미스트 트랩':'배기 필터'), esc(p.port), '여과 '+p.eff, '교체 '+p.cycle].join(' <span style="color:var(--line2)">/</span> ');
+  return [(p.kind==='mist'?'오일미스트 트랩':'배기 필터'), esc(p.port||''), (p.eff?('여과 '+p.eff):''), (p.cycle?('교체 '+p.cycle):'')].filter(Boolean).join(' <span style="color:var(--line2)">/</span> ');
 }
 
 function tags(p){
@@ -1109,7 +1113,7 @@ function sellerBlock(p){
     + '<div class="hd2">판매처 <b>'+list.length+'곳</b> 가격 비교 · 합계 낮은 순 <span style="margin-left:auto">배송비 포함</span></div>'
     + '<div class="srow head" role="row"><span>판매처</span><span class="sp" style="text-align:right">상품가</span><span class="ship" style="text-align:right">배송비</span><span style="text-align:right">합계</span><span class="pay">결제</span><span></span></div>'
     + rows
-    + '<div class="fine2">샘플 데이터입니다. 실제 판매처·가격·배송비와 다릅니다.</div>'
+    + '<div class="fine2">등록된 판매처 기준 가격입니다. 실제 판매처 가격·배송비와 다를 수 있습니다.</div>'
     + '</div>';
 }
 
@@ -1132,8 +1136,8 @@ function rowHtml(p, idx){
     +     '<span style="color:var(--ink3);font-size:11px">최저 '+wonW(pm)+'</span></div>'
     + '</div>'
     + '<div class="pr">'
-    +   '<div class="pcol"><span class="lb">최저가</span><span class="num">'+won(pm)+'<em>원</em></span>'
-    +     '<div class="ship">'+saleLine(p)+'</div></div>'
+    +   '<div class="pcol"><span class="lb">최저가</span><span class="num">'+(pm>0?(won(pm)+'<em>원</em>'):'문의')+'</span>'
+    +     '<div class="ship">'+(pm>0?saleLine(p):'판매처 가격 준비 중')+'</div></div>'
     +   '<button class="add'+(inQ?' in':'')+'" type="button" data-add="'+p.id+'">'+(inQ?'담김 '+quote[p.id]:'견적담기')+'</button>'
     + '</div>'
     + '</article>'
@@ -1309,7 +1313,7 @@ function buildQuote(){
     + '<div class="r"><span>배송비</span><b>별도 견적</b></div>'
     + '<div class="r tot"><span>합계 (VAT 포함)</span><b>'+won(sum+vat)+'<em>원</em></b></div>'
     + '</div>'
-    + '<p class="qnote">'+ids.length+'종 · 수량 '+quoteQty()+'개 · 샘플 금액입니다. 실제 견적서에는 판매처·납기·배송비가 반영됩니다.</p>';
+    + '<p class="qnote">'+ids.length+'종 · 수량 '+quoteQty()+'개 · 참고 금액입니다. 실제 견적서에는 판매처·납기·배송비가 반영됩니다.</p>';
 }
 
 /* ================= 11. 비교 ================= */
@@ -1401,7 +1405,7 @@ function buildCompare(){
   body.innerHTML = head
     + '<div class="cmpwrap"><table class="cmp"><colgroup><col style="width:70px">'+items.map(function(){ return '<col class="c">'; }).join('')+'</colgroup>'
     + '<thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table></div>'
-    + '<p class="fine">파란 칸은 해당 항목의 최저가·최대값입니다. 표기 값은 샘플입니다.</p>';
+    + '<p class="fine">파란 칸은 해당 항목의 최저가·최대값입니다. 표기 값은 등록된 상품 정보 기준입니다.</p>';
 }
 
 function toggleCmp(id){
@@ -1480,7 +1484,7 @@ function renderBrandView(){
     var pump = list.filter(function(p){ return p.cat==='pump'; }).length;
     var flt = list.filter(function(p){ return p.cat==='filter'; }).length;
     var thumbs = list.filter(function(p){ return p.img; }).slice(0,3).map(function(p){
-      return '<span class="t"><img src="img/'+p.img+'.webp" alt="" loading="lazy"></span>';
+      return '<span class="t"><img src="'+esc(imgSrc(p))+'" alt="" loading="lazy"></span>';
     }).join('');
     return '<button class="bcard" type="button" data-brand="'+b+'">'
       + '<span class="bar" style="background:'+BR[b].c+'"></span>'
@@ -1529,16 +1533,19 @@ function toast(msg){
 }
 
 /* ================= 17. 초기 마크업 ================= */
-document.getElementById('catNav').innerHTML = CATS.map(function(c){
-  var n = c.k==='all' ? P.length : (c.k==='oil' ? P.filter(function(p){return p.cat==='oil';}).length : (c.k==='pump' ? P.filter(function(p){return p.cat==='pump';}).length : (c.k==='filter' ? P.filter(function(p){return p.cat==='filter';}).length : '')));
-  var num = (n===''?'':'<span class="n">'+n+'</span>');
-  return '<button type="button" data-cat="'+c.k+'" aria-current="false">'+c.n+num+'</button>';
-}).join('');
+function buildNav(){
+  document.getElementById('catNav').innerHTML = CATS.map(function(c){
+    var n = c.k==='all' ? P.length : (c.k==='oil' ? P.filter(function(p){return p.cat==='oil';}).length : (c.k==='pump' ? P.filter(function(p){return p.cat==='pump';}).length : (c.k==='filter' ? P.filter(function(p){return p.cat==='filter';}).length : '')));
+    var num = (n===''?'':'<span class="n">'+n+'</span>');
+    return '<button type="button" data-cat="'+c.k+'" aria-current="'+(state.cat===c.k?'true':'false')+'">'+c.n+num+'</button>';
+  }).join('');
 
-document.getElementById('brandBar').innerHTML = BRAND_ORDER.map(function(b){
-  var c = P.filter(function(p){ return p.b===b; }).length;
-  return '<button class="bb" type="button" data-brand="'+b+'" aria-pressed="false"><i style="background:'+BR[b].c+'"></i>'+esc(BR[b].n)+'<small>'+c+'</small></button>';
-}).join('') + '<button class="bb more" type="button" data-brand-all="1">브랜드관 ›</button>';
+  document.getElementById('brandBar').innerHTML = BRAND_ORDER.map(function(b){
+    var c = P.filter(function(p){ return p.b===b; }).length;
+    return '<button class="bb" type="button" data-brand="'+b+'" aria-pressed="false"><i style="background:'+BR[b].c+'"></i>'+esc(BR[b].n)+'<small>'+c+'</small></button>';
+  }).join('') + '<button class="bb more" type="button" data-brand-all="1">브랜드관 ›</button>';
+}
+buildNav();
 
 fillMatchBrands(); fillMatchModels();
 
@@ -1736,12 +1743,15 @@ document.querySelectorAll('.sheet').forEach(function(s){
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && openSheetName) closeSheet(); });
 
 /* ================= 18. 오픈 안내 팝업 ================= */
+var NOTICE = { on:true, ready:false, shown:false };
 function todayKey(){
   var d = new Date();
   return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
 }
 function showNotice(){
   var n = document.getElementById('openNotice'); if(!n) return;
+  if(NOTICE.on === false) return;
+  NOTICE.shown = true;
   n.classList.add('on'); n.setAttribute('aria-hidden','false');
   document.body.classList.add('lock');
   var c = n.querySelector('.ntc-card'); if(c){ try{ c.focus({preventScroll:true}); }catch(e){} }
@@ -1754,7 +1764,7 @@ function closeNotice(){
 (function initNotice(){
   var n = document.getElementById('openNotice'); if(!n) return;
   if(localStorage.getItem('dv.notice.hide') === todayKey()) return;
-  setTimeout(showNotice, 350);
+  setTimeout(function(){ if(NOTICE.on) showNotice(); }, 350);
   n.addEventListener('click', function(e){
     if(e.target.closest('[data-ntc-day]')){ store('dv.notice.hide', todayKey()); closeNotice(); return; }
     if(e.target.closest('[data-ntc-close]')){ closeNotice(); return; }
@@ -1762,9 +1772,142 @@ function closeNotice(){
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && n.classList.contains('on')) closeNotice(); });
 })();
 
-/* ================= 19. 시작 ================= */
+/* ================= 19. Supabase 연동 ================= */
+var SB = {
+  url:'https://fryssyvjlcjqejrancjp.supabase.co',
+  key:'sb_publishable_p50kuhOtrhbFxfpmq7c_oQ_YmFzZESW'
+};
+function sbGet(path){
+  return fetch(SB.url+'/rest/v1/'+path, {headers:{'apikey':SB.key}, cache:'no-cache'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  });
+}
+function toNum(v){
+  var n = parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));
+  return isFinite(n) ? n : 0;
+}
+function normRow(row){
+  var d = row.detail || {};
+  var base = byId[row.id];
+  var p = base ? JSON.parse(JSON.stringify(base)) : null;
+  if(!p){
+    p = {id:row.id, cat:row.cat, b:row.brand, name:row.name, pop:0, tags:[], img:row.img, price:0, sellers:[]};
+    if(row.cat === 'oil'){
+      p.base = d.base || '광유';
+      p.vis = toNum(row.vis) || toNum(d.vis);
+      p.vol = toNum(d.vol) || toNum(row.cap) || 1;
+      p.vapor = d.vapor || '';
+      p.flash = d.flash || '';
+    }else if(row.cat === 'pump'){
+      p.mech = d.mech || 'vane';
+      p.sub = d.sub || row.spec || '진공펌프';
+      p.speed = toNum(d.speed) || toNum(row.vis);
+      p.vac = d.vac || '';
+      p.kw = d.kw || '';
+      p.power = d.power || row.cap || '';
+      p.oil = d.oil || {off:null, alt:[]};
+    }else{
+      p.kind = d.kind || 'mist';
+      p.port = d.port || row.vis || '';
+      p.eff = d.eff || row.cap || '';
+      p.cycle = d.cycle || '';
+    }
+  }
+  p.name = row.name || p.name;
+  p.cat = row.cat || p.cat;
+  p.b = BR[row.brand] ? row.brand : (p.b || 'etc');
+  p.img = row.img || p.img;
+  if(!p.tags) p.tags = [];
+  if(row.badge && p.tags.indexOf(row.badge) < 0) p.tags = [row.badge].concat(p.tags);
+  if(typeof d.pop === 'number') p.pop = d.pop;
+  if(d.compat) p.compat = d.compat;
+  if(d.use) p.use = d.use;
+  if(row.spec) p.spec = row.spec;
+  return p;
+}
+function applyRows(rows, offers){
+  var byPid = {};
+  (offers || []).forEach(function(o){
+    if(!o.active) return;
+    (byPid[o.product_id] = byPid[o.product_id] || []).push(o);
+  });
+  var list = rows.map(function(row){
+    var p = normRow(row);
+    var ofs = byPid[row.id];
+    if(ofs && ofs.length){
+      p.sellers = ofs.map(function(o){
+        return {n:o.seller_name, p:o.price, ship:(o.shipping||0), pay:(o.delivery_note||'카드·현금'),
+                mk:(/공식/.test(o.seller_name) ? '공식' : (/B2B/i.test(o.seller_name) ? 'B2B' : ''))};
+      });
+    }else{
+      var lp = (row.detail && row.detail.list_price) || p.price || 0;
+      p.sellers = lp ? [{n:'eVACUUM 공식몰', p:lp, ship:(lp>=50000?0:3000), pay:'카드·현금', mk:'공식'}]
+                     : [{n:'가격 문의', p:0, ship:0, pay:'-', mk:''}];
+    }
+    return p;
+  });
+  P = list;
+  byId = {};
+  P.forEach(function(p){
+    p.catN = p.cat === 'oil' ? '진공오일' : (p.cat === 'pump' ? '진공펌프' : '오일미스트/필터');
+    if(!p.tags) p.tags = [];
+    byId[p.id] = p;
+  });
+  buildNav();
+  fillMatchBrands(); fillMatchModels();
+  render();
+}
+function applyNotice(v){
+  if(!v) return;
+  NOTICE.on = v.enabled !== false;
+  var n = document.getElementById('openNotice'); if(!n) return;
+  var b = n.querySelector('.ntc-badge'), t = n.querySelector('#ntcTtl'), c = n.querySelector('#ntcBody');
+  if(v.badge && b) b.textContent = v.badge;
+  if(v.title && t) t.textContent = v.title;
+  if(c && v.lines && v.lines.length){
+    c.innerHTML = v.lines.map(function(l){ return '<p>'+l+'</p>'; }).join('');
+  }
+  if(!NOTICE.on) closeNotice();
+}
+function applySiteInfo(v){
+  if(!v) return;
+  if(v.phone){
+    var tel = 'tel:' + v.phone.replace(/[^0-9+]/g,'');
+    document.querySelectorAll('a[href^="tel:"]').forEach(function(a){ a.href = tel; a.textContent = v.phone; });
+  }
+  if(v.email){
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      var plain = /^mailto:[^?]+$/.test(href);
+      if(plain){ a.href = 'mailto:' + v.email; a.textContent = v.email; }
+      else if(/@chunghooa\.com/.test(a.textContent)) a.textContent = v.email;
+    });
+  }
+}
+function loadSupabase(){
+  return Promise.all([
+    sbGet('products?select=*&active=eq.true&order=sort_order.asc,id.asc'),
+    sbGet('offers?select=*&active=eq.true&order=price.asc'),
+    sbGet('site_settings?select=key,value')
+  ]).then(function(res){
+    var settings = {};
+    (res[2] || []).forEach(function(r){ settings[r.key] = r.value; });
+    applyNotice(settings.notice_popup);
+    applySiteInfo(settings.site_info);
+    if(res[0] && res[0].length) applyRows(res[0], res[1]);
+  });
+}
+
+/* ================= 20. 시작 ================= */
 render();
 updateDock();
+var __sbDone = false;
+loadSupabase().then(function(){ __sbDone = true; }).catch(function(err){
+  /* 네트워크 실패 시 내장 데이터 유지 */
+  __sbDone = true;
+  if(window.console && console.warn) console.warn('[DaVACUUM] Supabase 로드 실패, 내장 데이터 사용:', err && err.message);
+});
 })();
 </script>
 <script src="quote-mail.js"></script>
