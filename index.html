@@ -1533,7 +1533,7 @@ function renderMatch(){
   var html = '<div class="mnote"><b>'+esc(BR[p.b].n+' '+p.name.replace(' 진공펌프',''))+'</b> · '+esc(p.sub)+' · '+won(p.speed)+' L/min · '+p.vac+' Torr'
     + '<br><span style="color:var(--ink3)">'+(p.oil.off?('권장: '+esc(byId[p.oil.off].name)):(p.oil.alt.length?'순정 오일은 카탈로그에 없음 · 대체 오일 참고':'건식 · 진공오일 불필요'))+'</span></div>';
   if(!p.oil.off && !p.oil.alt.length){
-    html += '<p class="fnote">건식 스크롤·스크류, 루츠 부스터는 진공오일 대신 베어링 그리스와 실(seal) 점검이 중요합니다. 백킹 펌프를 쓰는 경우 그 펌프의 오일은 따로 골라야 합니다.</p>';
+    html += '<p class="fnote">건식 스크롤·스크류는 진공오일 대신 베어링 그리스와 실(seal) 점검이 중요합니다. 루츠 부스터는 기어·축실 오일이 따로 들어가므로 목록에서 확인하세요. 백킹 펌프를 쓰는 경우 그 펌프의 오일은 따로 골라야 합니다.</p>';
     box.innerHTML = html; return;
   }
   function card(oid, kind){
