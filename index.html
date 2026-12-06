@@ -86,7 +86,7 @@ a{color:inherit;text-decoration:none}
 .hd-in{max-width:1240px;margin:0 auto;padding:10px 12px 8px;display:flex;align-items:center;gap:10px}
 /* 로고: 3D 락업 이미지. 밝은 배경 그림이라 흰 배지를 깔아 다크 모드에서도 자연스럽게 */
 .logo{display:flex;align-items:center;flex:0 0 auto;flex-shrink:0;padding:3px 6px;border-radius:8px;background:#fff}
-.logo img{display:block;height:36px;width:auto;max-width:none;border-radius:4px}
+.logo img{display:block;height:46px;width:auto;max-width:none;border-radius:4px}
 @media (prefers-color-scheme: dark){
   .logo{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 2px 10px rgba(0,0,0,.45)}
 }
@@ -454,7 +454,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
   .hd-in{padding:12px 12px 9px}
   .hd-links{display:flex}
   .logo{padding:4px 7px;border-radius:9px}
-  .logo img{height:46px}
+  .logo img{height:60px}
   .cat button{height:46px;font-size:14.5px;padding:0 16px}
   .page{display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;padding-top:16px;align-items:start}
   .side{
@@ -508,7 +508,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
   .row .thumb{width:76px;height:76px}
   .row .pr .num{font-size:17px}
   .stbl .srow{grid-template-columns:minmax(0,1fr) 74px 40px;gap:4px}
-  .logo img{height:31px}
+  .logo img{height:38px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -536,7 +536,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
     </div>
     <div class="hotkeys" id="hotkeys" aria-label="인기 검색어">
       <span class="lb">인기</span>
-      <button class="hk" type="button" data-q="ULVOIL R-7">#ULVOIL R-7</button>
+      <button class="hk" type="button" data-q="LVO 130">#LVO 130</button>
       <button class="hk" type="button" data-q="PFPE 불소오일">#PFPE 불소오일</button>
       <button class="hk" type="button" data-q="Edwards RV12">#Edwards RV12</button>
       <button class="hk" type="button" data-q="몰리테크">#몰리테크</button>
@@ -684,10 +684,9 @@ var BR = {
   iel:     {n:'아이엘테크', en:'I.L.TECH',   c:'#c026d3'},
   leybold: {n:'라이볼드',   en:'LEYBOLD',    c:'#2563eb'},
   edwards: {n:'에드워드',   en:'EDWARDS',    c:'#7c3aed'},
-  alvac:   {n:'알박',       en:'ULVAC',      c:'#1d4ed8'},
   etc:     {n:'기타',       en:'ETC',        c:'#64748b'}
 };
-var BRAND_ORDER = ['molly','wsa','kodivac','wooseong','iel','leybold','edwards','alvac'];
+var BRAND_ORDER = ['molly','wsa','kodivac','wooseong','iel','leybold','edwards'];
 
 var CATS = [
   {k:'all',    n:'전체'},
@@ -718,7 +717,7 @@ var P = [
    compat:'2단 회전베인 (장수명)', use:'긴 오일 교체 주기', tags:['인기','공식']},
   {id:'o-lvo130-1', cat:'oil', b:'leybold', name:'LEYBONOL LVO 130 진공펌프오일 1L', base:'광유', vis:68, vol:1, vapor:'1×10⁻⁶', flash:230, price:62000, pop:92, img:'ley-lvo130',
    compat:'TRIVAC · SOGEVAC · RV12', use:'순정 규격 보충', tags:['인기','공식']},
-  {id:'o-lvo130-20', cat:'oil', b:'leybold', name:'LEYBONOL LVO 130 진공펌프오일 20L', base:'광유', vis:68, vol:20, vapor:'1×10⁻⁶', flash:230, price:890000, pop:73, img:'ley-lvo130',
+  {id:'o-lvo130-20', cat:'oil', b:'leybold', name:'LEYBONOL LVO 130 진공펌프오일 20L', base:'광유', vis:68, vol:20, vapor:'1×10⁻⁶', flash:230, price:890000, pop:73, img:'ley-lvo130-20',
    compat:'TRIVAC D16B · SOGEVAC', use:'대용량 정기 교체', tags:['공식']},
   {id:'o-lvo210-4', cat:'oil', b:'leybold', name:'LEYBONOL LVO 210 합성 진공펌프오일 4L', base:'합성유', vis:100, vol:4, vapor:'1×10⁻⁷', flash:270, price:190000, pop:85, img:'ley-lvo210',
    compat:'TRIVAC · 고부하 2단', use:'고온·화학 공정', tags:['인기']},
@@ -726,33 +725,27 @@ var P = [
    compat:'산소·부식성 가스용 회전베인', use:'반도체 · 산소 공정', tags:['불소']},
   {id:'o-ug19-4', cat:'oil', b:'edwards', name:'Ultragrade 19 진공펌프오일 4L', base:'광유', vis:68, vol:4, vapor:'1×10⁻⁶', flash:258, price:145000, pop:94, img:'edw-ultragrade',
    compat:'RV12 · RV8 · E2M18', use:'에드워드 RV 계열 순정', tags:['인기','공식']},
-  {id:'o-ug15-1', cat:'oil', b:'edwards', name:'Ultragrade 15 진공펌프오일 1L', base:'광유', vis:32, vol:1, vapor:'5×10⁻⁷', flash:240, price:45000, pop:70, img:'edw-ultragrade',
+  {id:'o-ug15-1', cat:'oil', b:'edwards', name:'Ultragrade 15 진공펌프오일 1L', base:'광유', vis:32, vol:1, vapor:'5×10⁻⁷', flash:240, price:45000, pop:70, img:'edw-ug15',
    compat:'RV3 · RV5 소형 2단', use:'소형 펌프 보충', tags:['공식']},
-  {id:'o-r7-20', cat:'oil', b:'alvac', name:'ULVOIL R-7 진공펌프오일 20L', base:'광유', vis:68, vol:20, vapor:'1×10⁻⁶', flash:260, price:320000, pop:89, img:'ulv-ulvoil',
-   compat:'중대형 회전베인 (GLD 계열)', use:'범용 · 대용량', tags:['인기']},
-  {id:'o-r4-20', cat:'oil', b:'alvac', name:'ULVOIL R-4 진공펌프오일 20L', base:'광유', vis:46, vol:20, vapor:'2×10⁻⁶', flash:248, price:300000, pop:66, img:'ulv-ulvoil',
-   compat:'소형·루츠 백킹 펌프', use:'저온 기동', tags:[]},
-  {id:'o-r7-2', cat:'oil', b:'alvac', name:'ULVOIL R-7 진공펌프오일 2.2L', base:'광유', vis:68, vol:2.2, vapor:'1×10⁻⁶', flash:260, price:52000, pop:57, img:'ulv-ulvoil',
-   compat:'중형 회전베인', use:'소량 보충', tags:[]},
   {id:'o-ws100-20', cat:'oil', b:'wooseong', name:'WS-100 진공펌프오일 20L', base:'광유', vis:46, vol:20, vapor:'2×10⁻⁶', flash:245, price:195000, pop:84, img:'ws-oil',
    compat:'MVP 12·24 · W2V-40', use:'우성진공 순정', tags:['인기','공식']},
   {id:'o-ws200-20', cat:'oil', b:'wooseong', name:'WS-200 진공펌프오일 20L', base:'광유', vis:68, vol:20, vapor:'1×10⁻⁶', flash:255, price:210000, pop:72, img:'ws-oil',
    compat:'MVP 36·60 · 중대형 2단', use:'생산라인 정기 교체', tags:['공식']},
   {id:'o-ws300-18', cat:'oil', b:'wooseong', name:'WS-300 진공펌프오일 18L', base:'광유', vis:100, vol:18, vapor:'8×10⁻⁷', flash:262, price:240000, pop:50, img:'ws-oil',
    compat:'고부하·고온 회전베인', use:'고점도 운전', tags:[]},
-  {id:'o-wsa46-20', cat:'oil', b:'wsa', name:'WSA 진공펌프오일 VG 46 20L', base:'광유', vis:46, vol:20, vapor:'2×10⁻⁶', flash:246, price:185000, pop:63, img:null,
+  {id:'o-wsa46-20', cat:'oil', b:'wsa', name:'WSA 진공펌프오일 VG 46 20L', base:'광유', vis:46, vol:20, vapor:'2×10⁻⁶', flash:246, price:185000, pop:63, img:'wsa-oil',
    compat:'W2V-05·10·40', use:'W2V 계열 권장', tags:['공식']},
-  {id:'o-wsa68-4', cat:'oil', b:'wsa', name:'WSA 진공펌프오일 VG 68 4L', base:'광유', vis:68, vol:4, vapor:'1×10⁻⁶', flash:252, price:62000, pop:55, img:null,
+  {id:'o-wsa68-4', cat:'oil', b:'wsa', name:'WSA 진공펌프오일 VG 68 4L', base:'광유', vis:68, vol:4, vapor:'1×10⁻⁶', flash:252, price:62000, pop:55, img:'wsa-oil',
    compat:'W2V-60 · 2단 회전베인', use:'소량 보충', tags:[]},
   {id:'o-hiren77-4', cat:'oil', b:'iel', name:'HIREN 77 진공펌프오일 4L', base:'광유', vis:68, vol:4, vapor:'1×10⁻⁶', flash:250, price:96000, pop:87, img:'iel-hiren77',
    compat:'2단 회전베인 (Riovoil)', use:'범용 회전베인', tags:['인기']},
   {id:'o-hiren77-20', cat:'oil', b:'iel', name:'HIREN 77 진공펌프오일 20L', base:'광유', vis:68, vol:20, vapor:'1×10⁻⁶', flash:250, price:430000, pop:68, img:'iel-hiren77',
    compat:'중대형 2단 회전베인', use:'대용량 정기 교체', tags:[]},
-  {id:'o-opt904-4', cat:'oil', b:'iel', name:'OPTIMUM 904 합성 진공펌프오일 4L', base:'합성유', vis:100, vol:4, vapor:'1×10⁻⁷', flash:272, price:168000, pop:58, img:null,
+  {id:'o-opt904-4', cat:'oil', b:'iel', name:'OPTIMUM 904 합성 진공펌프오일 4L', base:'합성유', vis:100, vol:4, vapor:'1×10⁻⁷', flash:272, price:168000, pop:58, img:'iel-opt904',
    compat:'고부하 회전베인·부스터', use:'고온·장주기', tags:['합성']},
-  {id:'o-kv100-4', cat:'oil', b:'kodivac', name:'KV-100 합성 진공펌프오일 4L', base:'합성유', vis:100, vol:4, vapor:'1×10⁻⁷', flash:268, price:145000, pop:62, img:null,
+  {id:'o-kv100-4', cat:'oil', b:'kodivac', name:'KV-100 합성 진공펌프오일 4L', base:'합성유', vis:100, vol:4, vapor:'1×10⁻⁷', flash:268, price:145000, pop:62, img:'kodi-oil',
    compat:'GHP 계열 회전베인', use:'고온 공정', tags:['합성']},
-  {id:'o-kv46-20', cat:'oil', b:'kodivac', name:'KV-46 진공펌프오일 20L', base:'광유', vis:46, vol:20, vapor:'2×10⁻⁶', flash:246, price:188000, pop:44, img:null,
+  {id:'o-kv46-20', cat:'oil', b:'kodivac', name:'KV-46 진공펌프오일 20L', base:'광유', vis:46, vol:20, vapor:'2×10⁻⁶', flash:246, price:188000, pop:44, img:'kodi-oil',
    compat:'GHP-60K·100K', use:'범용 회전베인', tags:[]},
 
   /* ---- 진공펌프 ---- */
@@ -764,33 +757,33 @@ var P = [
    oil:{off:'o-wsa68-4', alt:['o-ws100-20','o-m3000-4']}, use:'디스플레이·코팅 라인'},
   {id:'p-w2v60', cat:'pump', b:'wsa', name:'W2V-60 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:600, vac:'1×10⁻³', kw:2.2, power:'삼상 380V', price:1850000, pop:83, img:'wsa-w2v60',
    oil:{off:'o-wsa68-4', alt:['o-ws200-20','o-m3000-4']}, use:'진공로·증착 장비'},
-  {id:'p-wsa150s', cat:'pump', b:'wsa', name:'WSA-150S 건식 스크류 진공펌프', mech:'dry', sub:'건식 스크류', speed:2500, vac:'1×10⁻²', kw:4.0, power:'삼상 380V', price:9400000, pop:51, img:null,
+  {id:'p-wsa150s', cat:'pump', b:'wsa', name:'WSA-150S 건식 스크류 진공펌프', mech:'dry', sub:'건식 스크류', speed:2500, vac:'1×10⁻²', kw:4.0, power:'삼상 380V', price:9400000, pop:51, img:'wsa-150s',
    oil:{off:null, alt:[]}, use:'대형 코팅·건조'},
   {id:'p-mvp12', cat:'pump', b:'wooseong', name:'MVP 12 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:200, vac:'1×10⁻³', kw:0.75, power:'단상 220V', price:1180000, pop:82, img:'ws-mvp',
-   oil:{off:'o-ws100-20', alt:['o-m1000-4','o-r4-20']}, use:'분석기·소형 챔버'},
-  {id:'p-mvp36', cat:'pump', b:'wooseong', name:'MVP 36 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:600, vac:'1×10⁻³', kw:1.5, power:'삼상 380V', price:1980000, pop:79, img:'ws-mvp',
-   oil:{off:'o-ws200-20', alt:['o-m3000-4','o-r7-20']}, use:'포장·흡착 라인'},
-  {id:'p-mvp60', cat:'pump', b:'wooseong', name:'MVP 60 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:1000, vac:'1×10⁻³', kw:2.2, power:'삼상 380V', price:2650000, pop:71, img:'ws-mvp2',
-   oil:{off:'o-ws200-20', alt:['o-r7-20','o-m3000s-20']}, use:'진공로·코팅'},
-  {id:'p-wssr25', cat:'pump', b:'wooseong', name:'WSSR-V 2.5k 루츠 부스터', mech:'roots', sub:'루츠 부스터', speed:2500, vac:'1×10⁻⁴', kw:3.0, power:'삼상 380V', price:4800000, pop:47, img:null,
+   oil:{off:'o-ws100-20', alt:['o-m1000-4']}, use:'분석기·소형 챔버'},
+  {id:'p-mvp36', cat:'pump', b:'wooseong', name:'MVP 36 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:600, vac:'1×10⁻³', kw:1.5, power:'삼상 380V', price:1980000, pop:79, img:'ws-mvp2',
+   oil:{off:'o-ws200-20', alt:['o-m3000-4']}, use:'포장·흡착 라인'},
+  {id:'p-mvp60', cat:'pump', b:'wooseong', name:'MVP 60 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:1000, vac:'1×10⁻³', kw:2.2, power:'삼상 380V', price:2650000, pop:71, img:'ws-mvp3',
+   oil:{off:'o-ws200-20', alt:['o-m3000s-20','o-m3000-4']}, use:'진공로·코팅'},
+  {id:'p-wssr25', cat:'pump', b:'wooseong', name:'WSSR-V 2.5k 루츠 부스터', mech:'roots', sub:'루츠 부스터', speed:2500, vac:'1×10⁻⁴', kw:3.0, power:'삼상 380V', price:4800000, pop:47, img:'wssr-v25',
    oil:{off:null, alt:[]}, use:'대용량 배기'},
   {id:'p-ghp60', cat:'pump', b:'kodivac', name:'GHP-60K 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:600, vac:'1×10⁻³', kw:1.5, power:'삼상 380V', price:2100000, pop:69, img:'kodi-ghp60k',
-   oil:{off:'o-kv46-20', alt:['o-ws200-20','o-r7-20']}, use:'범용 산업 라인'},
+   oil:{off:'o-kv46-20', alt:['o-ws200-20']}, use:'범용 산업 라인'},
   {id:'p-ghp100', cat:'pump', b:'kodivac', name:'GHP-100K 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 직결 2단', speed:1000, vac:'1×10⁻³', kw:3.0, power:'삼상 380V', price:2800000, pop:64, img:'kodi-ghp100k',
-   oil:{off:'o-kv46-20', alt:['o-m3000s-20','o-r7-20']}, use:'코팅·건조 라인'},
+   oil:{off:'o-kv46-20', alt:['o-m3000s-20']}, use:'코팅·건조 라인'},
   {id:'p-ghp1000', cat:'pump', b:'kodivac', name:'GHP-1000S 유회전 진공펌프 (1단)', mech:'vane', sub:'유회전 베인 · 1단', speed:10000, vac:'1×10⁻²', kw:22, power:'삼상 380V', price:6900000, pop:41, img:'kodi-ghp1000s',
    oil:{off:'o-kv46-20', alt:['o-ws300-18']}, use:'대용량 배기·제강'},
-  {id:'p-trivac16', cat:'pump', b:'leybold', name:'TRIVAC D16B 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 2단', speed:267, vac:'1×10⁻³', kw:0.55, power:'삼상 380V', price:2750000, pop:86, img:null,
+  {id:'p-trivac16', cat:'pump', b:'leybold', name:'TRIVAC D16B 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 2단', speed:267, vac:'1×10⁻³', kw:0.55, power:'삼상 380V', price:2750000, pop:86, img:'ley-trivac16',
    oil:{off:'o-lvo130-1', alt:['o-ug19-4','o-m3000-4']}, use:'분석기·코팅 장비'},
-  {id:'p-scroll15', cat:'pump', b:'leybold', name:'SCROLLVAC SC15D 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:250, vac:'1×10⁻²', kw:0.55, power:'단상 220V', price:6200000, pop:67, img:null,
+  {id:'p-scroll15', cat:'pump', b:'leybold', name:'SCROLLVAC SC15D 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:250, vac:'1×10⁻²', kw:0.55, power:'단상 220V', price:6200000, pop:67, img:'ley-scroll15',
    oil:{off:null, alt:[]}, use:'클린 진공로'},
-  {id:'p-ruvac251', cat:'pump', b:'leybold', name:'RUVAC WA 251 루츠 부스터', mech:'roots', sub:'루츠 부스터', speed:4167, vac:'1×10⁻⁴', kw:3.0, power:'삼상 380V', price:12800000, pop:38, img:null,
+  {id:'p-ruvac251', cat:'pump', b:'leybold', name:'RUVAC WA 251 루츠 부스터', mech:'roots', sub:'루츠 부스터', speed:4167, vac:'1×10⁻⁴', kw:3.0, power:'삼상 380V', price:12800000, pop:38, img:'ley-ruvac251',
    oil:{off:null, alt:[]}, use:'대용량 배기·진공로'},
-  {id:'p-rv12', cat:'pump', b:'edwards', name:'RV12 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 2단', speed:200, vac:'2×10⁻³', kw:0.45, power:'단상 220V', price:1690000, pop:93, img:null,
-   oil:{off:'o-ug19-4', alt:['o-r7-20','o-ws200-20']}, use:'범용 실험실'},
-  {id:'p-nxds10', cat:'pump', b:'edwards', name:'nXDS10i 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:167, vac:'7.5×10⁻³', kw:0.45, power:'단상 220V', price:4950000, pop:90, img:null,
+  {id:'p-rv12', cat:'pump', b:'edwards', name:'RV12 유회전 진공펌프', mech:'vane', sub:'유회전 베인 · 2단', speed:200, vac:'2×10⁻³', kw:0.45, power:'단상 220V', price:1690000, pop:93, img:'edw-rv12',
+   oil:{off:'o-ug19-4', alt:['o-ws200-20','o-m3000-4']}, use:'범용 실험실'},
+  {id:'p-nxds10', cat:'pump', b:'edwards', name:'nXDS10i 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:167, vac:'7.5×10⁻³', kw:0.45, power:'단상 220V', price:4950000, pop:90, img:'edw-nxds10',
    oil:{off:null, alt:[]}, use:'반도체·분석 장비'},
-  {id:'p-ils12', cat:'pump', b:'iel', name:'IL-SC12 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:200, vac:'1×10⁻²', kw:0.55, power:'단상 220V', price:3850000, pop:56, img:null,
+  {id:'p-ils12', cat:'pump', b:'iel', name:'IL-SC12 건식 스크롤 펌프', mech:'dry', sub:'건식 스크롤', speed:200, vac:'1×10⁻²', kw:0.55, power:'단상 220V', price:3850000, pop:56, img:'edw-xds35i',
    oil:{off:null, alt:[]}, use:'클린 공정·시료 전처리'},
 
   /* ---- 오일미스트 / 필터 ---- */
@@ -804,7 +797,7 @@ var P = [
    compat:'대형 회전베인 · 부스터'},
   {id:'f-element', cat:'filter', b:'wooseong', name:'TMF 교체용 엘리먼트 KF25', kind:'mist', port:'KF25', eff:'99.9%', cycle:'3~6개월', price:45000, pop:75, img:'ws-element',
    compat:'TMF-12·36 공용'},
-  {id:'f-emf20', cat:'filter', b:'edwards', name:'EMF20 오일미스트 필터 KF25', kind:'mist', port:'KF25', eff:'99.9%', cycle:'12개월', price:290000, pop:62, img:null,
+  {id:'f-emf20', cat:'filter', b:'edwards', name:'EMF20 오일미스트 필터 KF25', kind:'mist', port:'KF25', eff:'99.9%', cycle:'12개월', price:290000, pop:62, img:'edw-emf20',
    compat:'RV12·RV8 배기구'},
   {id:'f-bsf10', cat:'filter', b:'etc', name:'BSF10 배기 필터 KF25 (36㎥/h)', kind:'exhaust', port:'KF25', eff:'99.9%', cycle:'6~12개월', price:165000, pop:58, img:'filter-bsf10',
    compat:'소형 회전베인 범용'}
