@@ -526,7 +526,7 @@ async function loadAll(){
   state.orders = res[4].data || [];
 
   offerCount = {};
-  state.offers.forEach(function(o){ offerCount[o.product_id] = (offerCount[o.product_id]||0) + 1; });
+  state.offers.forEach(function(o){ if(o.active !== false) offerCount[o.product_id] = (offerCount[o.product_id]||0) + 1; });
 }
 
 function setting(key, def){
@@ -854,7 +854,7 @@ function renderOffersTab(){
     }).join('');
     sel.dataset.n = String(state.products.length);
   }
-  document.getElementById('nOffers').textContent = state.offers.length;
+  document.getElementById('nOffers').textContent = state.offers.filter(function(o){ return o.active !== false; }).length;
   if(!state.pickId){
     document.getElementById('oList').innerHTML = '<div class="empty">위에서 상품을 선택하면 판매처 가격을 추가·수정·삭제할 수 있습니다.</div>';
     document.getElementById('oCount').textContent = '';
