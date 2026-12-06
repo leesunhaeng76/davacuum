@@ -1118,7 +1118,7 @@ function fallbackSvg(p){
 }
 function imgSrc(p){
   if(!p.img) return '';
-  return /^https?:/i.test(p.img) ? p.img : 'img/'+p.img+'.webp';
+  return /^https?:/i.test(p.img) ? p.img : 'img/'+p.img+'.webp?v=20261206b';
 }
 function thumb(p, cls){
   var has = !!p.img;
