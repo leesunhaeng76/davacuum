@@ -911,7 +911,11 @@ button,input,select{font-family:inherit}
     const txt = await r.text(); let data = null;
     try { data = txt ? JSON.parse(txt) : null; } catch(e){ data = txt; }
     if (!r.ok){
-      if (r.status === 401) sesSet(null);
+      if (r.status === 401){
+        sesSet(null);
+        const pw = document.getElementById('lgPw'); if (pw) pw.value = '';
+        showLogin('로그인이 만료되었습니다. 다시 로그인해 주세요.');
+      }
       const m = data && (data.message || data.error_description || data.error || data.msg);
       const err = new Error(m || ('HTTP ' + r.status));
       err.status = r.status;
@@ -2050,6 +2054,7 @@ button,input,select{font-family:inherit}
       lgMsg.classList.remove('ok');
       lgMsg.textContent = msg || '';
     }
+    if (lgBtn){ lgBtn.disabled = false; lgBtn.textContent = '로그인'; }
     const pw = $('#lgPw'); if (pw) pw.value = '';
   }
   function showApp(){
