@@ -2387,6 +2387,7 @@ button,input,select{font-family:inherit}
     const sales = featSum(monthVouchers(month), function(v){ return v.total; });
     const buy = featSum(monthPurchases(month), function(p){ return p.total; });
     const diff = sales - buy;
+    box.hidden = !(sales || buy);
     box.innerHTML =
       '<span>이번 달 매출 <b>' + won(sales) + '</b></span><span class="dot"></span>' +
       '<span>매입 <b>' + won(buy) + '</b></span><span class="dot"></span>' +
