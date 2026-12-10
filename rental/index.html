@@ -121,14 +121,14 @@ button,input,select{font-family:inherit}
 /* ───────────────────────── tabs ───────────────────────── */
 .tabs{
   position:sticky;top:0;z-index:30;
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
   padding:8px 10px;
   background:var(--sticky);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 @media (min-width:820px){
-  .tabs{grid-template-columns:repeat(4,minmax(0,150px));justify-content:center;padding:9px 24px}
+  .tabs{grid-template-columns:repeat(5,minmax(0,150px));justify-content:center;padding:9px 24px}
 }
 .tab{
   appearance:none;border:0;background:transparent;color:var(--muted);
@@ -442,6 +442,64 @@ button,input,select{font-family:inherit}
 :root[data-theme="dark"] .checkline input:checked::after,
 :root[data-theme="dark"] .selectall input:indeterminate::after{filter:brightness(.2)}
 
+/* ───────────────────────── 입금 확인 ───────────────────────── */
+.drop{
+  position:relative;display:block;border:1.5px dashed var(--line-2);border-radius:14px;
+  background:var(--panel-2);padding:16px 14px;text-align:center;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.drop:hover,.drop.on{border-color:var(--emerald);background:var(--emerald-soft)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
+.drop svg{width:30px;height:30px;stroke:var(--muted);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.drop b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+.drop span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.dep-paste{padding:0 14px 14px}
+.dep-paste textarea{
+  width:100%;min-height:118px;padding:11px 12px;border-radius:11px;border:1px solid var(--line-2);
+  background:var(--panel-2);color:var(--ink);font:inherit;font-size:13px;line-height:1.55;
+  outline:none;resize:vertical;transition:border-color .15s,box-shadow .15s;
+}
+.dep-paste textarea::placeholder{color:var(--muted);opacity:.75}
+.dep-paste textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.dep-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:9px}
+.dep-summary{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.dep-chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--panel-2)}
+.dep-chip b{font-family:var(--mono);font-weight:700;margin-left:2px}
+.dep-chip.auto{color:var(--emerald);border-color:var(--emerald);background:var(--emerald-soft)}
+.dep-chip.confirm{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.dep-chip.none{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+.dep-list{display:block}
+.dep-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;
+  padding:12px 14px;border-top:1px dashed var(--line);align-items:start;
+}
+.dep-row input[type=checkbox]{width:18px;height:18px;margin:3px 0 0}
+.dep-row.done{opacity:.6}
+.dep-row.blocked{background:var(--panel-2)}
+.dep-main{min-width:0}
+.dep-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dep-name{font-size:13.5px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.dep-tag{font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;border:1px solid currentColor;white-space:nowrap}
+.dep-tag.auto,.dep-tag.done{color:var(--emerald);background:var(--emerald-soft)}
+.dep-tag.confirm{color:var(--amber);background:var(--amber-soft)}
+.dep-tag.none{color:var(--red);background:var(--red-soft)}
+.dep-sub{font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dep-sel{
+  margin-top:7px;width:100%;max-width:100%;height:34px;padding:0 8px;border-radius:9px;
+  border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);font:inherit;font-size:11.5px;outline:none;
+}
+.dep-sel:focus{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.dep-note{font-size:11px;color:var(--muted);margin-top:6px}
+.dep-amt{text-align:right;white-space:nowrap;padding-top:1px}
+.dep-amt b{font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:-.04em}
+.dep-amt span{font-size:9.5px;color:var(--muted);margin-left:1px}
+.dep-bar{
+  display:flex;flex-direction:column;gap:7px;margin:10px 0 12px;padding:12px 14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);
+}
+.dep-bar .hint{margin:0}
+@media (min-width:560px){.dep-actions{grid-template-columns:auto auto;justify-content:start}}
+
 /* ───────────────────────── empty ───────────────────────── */
 .empty{padding:26px 18px 28px;text-align:center;color:var(--muted)}
 .empty svg{width:50px;height:50px;opacity:.45;margin-bottom:8px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
@@ -589,6 +647,10 @@ button,input,select{font-family:inherit}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 12.6a8.4 8.4 0 1 1-2.2-6.1"/><path d="M20.6 3.6v5.2h-5.2"/><path d="M12 8.2v4l2.6 1.6"/></svg>
       <span>정기 렌탈</span>
     </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="deposit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.8v4.4M18 9.8v4.4"/></svg>
+      <span>입금 확인</span>
+    </button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="invoice">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V20.5l-3-1.8-3 1.8-3-1.8-3 1.8Z"/><path d="M9 8.5h6M9 12.3h6M9 16h3.2"/></svg>
       <span>계산서 발행</span>
@@ -652,6 +714,58 @@ button,input,select{font-family:inherit}
       <div class="strip" id="contractStrip"></div>
       <button class="btn primary block" type="button" data-act="new-contract" style="margin-bottom:12px">+ 새 렌탈 계약 등록</button>
       <div class="contract-list" id="contractList"></div>
+    </section>
+
+    <!-- ── 입금 확인 ── -->
+    <section class="pane" id="pane-deposit" role="tabpanel" aria-label="입금 확인" hidden>
+      <div class="sec-head">
+        <h2>은행 입금 · 자동 수금</h2>
+        <p>은행 거래내역 파일이나 입금 알림 문자를 넣으면 미수금 전표와 자동으로 맞춰 드립니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>① 은행 거래내역 파일</h2>
+          <span class="muted">CSV · TXT</span>
+        </div>
+        <div style="padding:0 14px 14px">
+          <label class="drop" id="depDrop">
+            <input type="file" id="depFile" accept=".csv,.txt,.tsv,text/csv,text/plain">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V4.5"/><path d="M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+            <b>거래내역 파일 올리기</b>
+            <span>인터넷뱅킹에서 내려받은 CSV·TXT 파일을 고르세요. 한글 인코딩(EUC-KR·UTF-8)은 자동으로 맞춰 읽습니다.</span>
+          </label>
+          <p class="hint" id="depFileNote">기업은행·국민·신한·우리·하나·농협 등의 거래내역 서식을 인식합니다. 엑셀(.xls·.xlsx) 파일은 CSV로 저장해 올리시거나, 엑셀 표를 그대로 복사해 아래 칸에 붙여넣어 주세요.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>② 입금 문자 · 표 붙여넣기</h2>
+          <span class="muted">SMS · 카톡 · 엑셀</span>
+        </div>
+        <div class="dep-paste">
+          <textarea id="depText" aria-label="입금 내역 붙여넣기" placeholder="[Web발신] 기업은행 12/10 입금 550,000원 (주)한빛정밀&#10;국민은행 12/10 15:22 550,000원 입금 홍길동&#10;엑셀 표는 그대로 복사해 붙여넣으세요."></textarea>
+          <div class="dep-actions">
+            <button class="btn primary" type="button" data-act="dep-parse">입금내역 자동 대조</button>
+            <button class="btn quiet" type="button" data-act="dep-clear">지우기</button>
+          </div>
+          <p class="hint">한 줄에 한 건씩 넣으면 됩니다. 은행 입금 알림 문자·카톡을 그대로 붙여넣거나, 엑셀에서 복사한 표(탭 구분)를 붙여넣어도 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card" id="depResultCard" hidden>
+        <div class="card-head">
+          <h2>대조 결과</h2>
+          <span class="muted" id="depCount"></span>
+        </div>
+        <div class="dep-summary" id="depSummary"></div>
+        <div class="dep-list" id="depList"></div>
+      </div>
+
+      <div class="dep-bar" id="depBar" hidden></div>
+
+      <p class="hint">정기 렌탈 탭에서 계약마다 <b>통장 입금자명(별칭)</b>을 넣어 두면, 거래처명과 다르게 찍힌 입금도 자동으로 찾아냅니다. 금액이 같은 전표가 여럿이면 확인 후 골라 주세요.</p>
     </section>
 
     <!-- ── 계산서 발행 ── -->
@@ -931,6 +1045,7 @@ button,input,select{font-family:inherit}
     return {
       id:r.id, name:r.client_name||'', bizNo:r.biz_no||'', ceo:r.ceo_name||'', email:r.email||'',
       uptae:r.biz_type||'', jongmok:r.biz_item||'', item:r.item_name||'',
+      depositAliases: r.deposit_aliases || '',
       supply:Number(r.supply_amount)||0,
       issueDay: day >= 31 ? 'last' : day,
       billType: r.receipt_type === '영수' ? '영수' : '청구',
@@ -943,6 +1058,7 @@ button,input,select{font-family:inherit}
     return {
       id:c.id, client_name:c.name||'', biz_no:c.bizNo||'', ceo_name:c.ceo||'', email:c.email||'',
       biz_type:c.uptae||'', biz_item:c.jongmok||'', item_name:c.item||'',
+      deposit_aliases:c.depositAliases||'',
       supply_amount:supply, vat_amount:vatOf(supply), total_amount:supply + vatOf(supply),
       billing_day: c.issueDay === 'last' ? 31 : (Number(c.issueDay)||15),
       receipt_type: c.billType === '영수' ? '영수' : '청구',
@@ -1326,6 +1442,7 @@ button,input,select{font-family:inherit}
         '</label>' +
         '<div class="c-line">사업자 <b>' + esc(c.bizNo || '미입력') + '</b> · 대표 ' + esc(c.ceo || '미입력') + '</div>' +
         '<div class="c-line">' + esc(c.email || '이메일 미입력') + '</div>' +
+        (c.depositAliases ? '<div class="c-line">입금자명 <b>' + esc(c.depositAliases) + '</b></div>' : '') +
         '<div class="c-item">' + esc(c.item || '품목 미입력') + '</div>' +
         '<div class="c-money">' +
           '<div><span>공급가액</span><b>' + fmt(supply) + '</b></div>' +
@@ -1481,6 +1598,382 @@ button,input,select{font-family:inherit}
     toast(targets.length ? targets.length + '건을 발행완료로 처리했습니다.' : '이미 처리된 전표입니다.');
   }
 
+  /* ───────── 입금 확인 (은행 입금내역 자동 수금) ───────── */
+  const DEP_DATE_HEAD = /(거래일시|거래일자|거래일|입금일|거래날짜|일시|날짜|일자)/;
+  const DEP_OUT_HEAD = /(출금액|출금금액|찾으신\s*금액|지급액|출금)/;
+  const DEP_IN_HEAD = /(입금액|입금금액|맡기신\s*금액|받으신\s*금액|입금\s*금액|입금)/;
+  const DEP_MEMO_HEAD = /(적요|기재내용|거래내용|입금자명|입금자|보낸분|보낸사람|의뢰인|받는분|내용|메모)/;
+  const DEP_BANKS = ['IBK기업은행','기업은행','KB국민은행','국민은행','신한은행','우리은행','KEB하나은행','하나은행','NH농협은행','농협은행','농협','수협은행','수협','대구은행','iM뱅크','부산은행','경남은행','광주은행','전북은행','제주은행','SC제일은행','한국씨티은행','씨티은행','카카오뱅크','토스뱅크','케이뱅크','신협','새마을금고','우체국','KDB산업은행','산업은행','기업','국민','신한','우리','하나'];
+
+  let depRows = [];
+  let depEnc = '';
+  let depBusy = false;
+
+  function normName(s){
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/\(주\)|㈜|주식회사|\(유\)|유한회사|\(합\)|합자회사|\(사\)/g, '')
+      .replace(/[^0-9a-z가-힣]/g, '');
+  }
+  function normDate(s){
+    const raw = String(s == null ? '' : s).trim();
+    if (!raw) return '';
+    const d8 = digits(raw);
+    if (d8.length === 8) return d8.slice(0,4) + '-' + d8.slice(4,6) + '-' + d8.slice(6,8);
+    let m = raw.match(/(\d{4})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/);
+    if (m) return m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]);
+    m = raw.match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})/);
+    if (m){
+      let mo = Number(m[1]), dy = Number(m[2]);
+      if (mo > 12 && dy <= 12){ const t = mo; mo = dy; dy = t; }
+      if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31) return new Date().getFullYear() + '-' + pad2(mo) + '-' + pad2(dy);
+    }
+    return '';
+  }
+  function numOf(s){ const d = digits(s); return d ? Number(d) : 0; }
+
+  function isBinaryBuffer(buf){
+    const u = new Uint8Array(buf);
+    if (u.length < 4) return false;
+    if (u[0] === 0x50 && u[1] === 0x4B) return true;
+    if (u[0] === 0xD0 && u[1] === 0xCF && u[2] === 0x11 && u[3] === 0xE0) return true;
+    return false;
+  }
+  function decodeBytes(buf){
+    const u = new Uint8Array(buf);
+    if (u.length > 2 && u[0] === 0xEF && u[1] === 0xBB && u[2] === 0xBF){
+      return { text:new TextDecoder('utf-8').decode(buf), enc:'UTF-8' };
+    }
+    try { return { text:new TextDecoder('utf-8', { fatal:true }).decode(buf), enc:'UTF-8' }; } catch(e){}
+    try { return { text:new TextDecoder('euc-kr').decode(buf), enc:'EUC-KR' }; } catch(e){}
+    try { return { text:new TextDecoder('windows-949').decode(buf), enc:'EUC-KR' }; } catch(e){}
+    return { text:new TextDecoder('utf-8').decode(buf), enc:'UTF-8' };
+  }
+
+  function splitCells(line, delim){
+    const out = []; let cur = ''; let q = false;
+    for (let i = 0; i < line.length; i++){
+      const ch = line[i];
+      if (q){
+        if (ch === '"'){ if (line[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim){ out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out.map(s => String(s).trim());
+  }
+  function headerMap(cells){
+    const map = { date:-1, inA:-1, out:-1, memo:-1 };
+    cells.forEach((c, i) => {
+      const t = String(c || '').replace(/\s/g, '');
+      if (!t) return;
+      if (map.out < 0 && DEP_OUT_HEAD.test(t)){ map.out = i; return; }
+      if (map.inA < 0 && DEP_IN_HEAD.test(t)){ map.inA = i; return; }
+      if (map.date < 0 && DEP_DATE_HEAD.test(t)){ map.date = i; return; }
+      if (map.memo < 0 && DEP_MEMO_HEAD.test(t)){ map.memo = i; return; }
+    });
+    return (map.date >= 0 && map.inA >= 0) ? map : null;
+  }
+  function nameFromMemo(memo){
+    let s = String(memo || '');
+    DEP_BANKS.forEach(b => { s = s.split(b).join(' '); });
+    s = s.replace(/입금|출금|잔액|예금|통장|계좌|알림|안내|CMS|자동이체|원\b/g, ' ');
+    s = s.replace(/[\[\]\{\}<>~\-–—_·:;'"“”‘’!?@#$%^&*+=|\\\/]+/g, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function readMappedRow(cells, map){
+    const date = map.date >= 0 ? normDate(cells[map.date]) : '';
+    const amtIn = map.inA >= 0 ? numOf(cells[map.inA]) : 0;
+    const amtOut = map.out >= 0 ? numOf(cells[map.out]) : 0;
+    if (amtOut > 0 && amtIn <= 0) return null;   // 출금 행 제외
+    if (amtIn <= 0) return null;
+    let memo = map.memo >= 0 ? String(cells[map.memo] || '').trim() : '';
+    if (!memo){
+      memo = cells.filter((c, i) => c && i !== map.date && i !== map.inA && i !== map.out).join(' ').trim();
+    }
+    const name = nameFromMemo(memo) || memo;
+    return { date:date, amount:amtIn, name:name, memo:memo, bank:'' };
+  }
+  function guessRow(cells){
+    const list = cells.map(c => String(c || '').trim()).filter(Boolean);
+    if (!list.length) return null;
+    let date = '', dateIdx = -1;
+    for (let i = 0; i < list.length; i++){
+      const d = normDate(list[i]);
+      if (d && !/[가-힣]{2,}/.test(list[i])){ date = d; dateIdx = i; break; }
+    }
+    let amount = 0, amtIdx = -1;
+    for (let i = 0; i < list.length; i++){
+      if (i === dateIdx) continue;
+      const t = list[i].replace(/원|,/g, ' ').trim();
+      if (/^\d{3,}$/.test(t)){
+        const v = Number(t);
+        if (v >= 1000 && v > amount){ amount = v; amtIdx = i; }
+      }
+    }
+    if (!amount) return null;
+    const memo = list.filter((c, i) => i !== dateIdx && i !== amtIdx && !/^[\d,. \-\/:~]+$/.test(c)).join(' ').trim();
+    return { date:date, amount:amount, name:nameFromMemo(memo) || memo, memo:memo, bank:'' };
+  }
+  function parseBankTable(text){
+    const lines = String(text || '').split(/\r\n|\r|\n/).filter(l => l.replace(/\u00a0/g, ' ').trim());
+    if (!lines.length) return [];
+    let delim = '\t';
+    const tabs = lines.filter(l => l.indexOf('\t') >= 0).length;
+    const commas = lines.filter(l => (l.match(/,/g) || []).length >= 2).length;
+    const bars = lines.filter(l => l.indexOf('|') >= 0).length;
+    if (tabs >= Math.max(1, Math.floor(lines.length / 2))) delim = '\t';
+    else if (commas >= Math.max(1, Math.floor(lines.length / 2))) delim = ',';
+    else if (bars >= Math.max(1, Math.floor(lines.length / 2))) delim = '|';
+    const rows = [];
+    let map = null;
+    lines.forEach(line => {
+      const cells = splitCells(line, delim);
+      if (!map){
+        const m = headerMap(cells);
+        if (m){ map = m; return; }
+      }
+      const rec = map ? readMappedRow(cells, map) : guessRow(cells);
+      if (rec && rec.amount > 0) rows.push(rec);
+    });
+    return rows;
+  }
+  function parseSmsLine(line){
+    const text = String(line || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+    if (DEP_IN_HEAD.test(text.replace(/\s/g, '')) && /입금액|출금액/.test(text)) return null;
+    const amtM = text.match(/([\d,]{3,})\s*원/) || text.match(/입금\s*([\d,]{3,})/);
+    if (!amtM) return null;
+    const amount = Number(digits(amtM[1]));
+    if (!(amount >= 100)) return null;
+    const date = normDate(text);
+    let bank = '';
+    for (let i = 0; i < DEP_BANKS.length; i++){
+      if (text.indexOf(DEP_BANKS[i]) >= 0){ bank = DEP_BANKS[i]; break; }
+    }
+    let name = ' ' + text + ' ';
+    name = name.split(amtM[0]).join(' ');
+    name = name.replace(/\[[^\]]*\]/g, ' ');
+    if (bank) name = name.split(bank).join(' ');
+    name = name.replace(/\d{4}[-.\/년]\s*\d{1,2}[-.\/월]\s*\d{1,2}/g, ' ');
+    name = name.replace(/\d{1,2}[\/.]\s*\d{1,2}/g, ' ');
+    name = name.replace(/\d{1,2}:\d{2}(:\d{2})?/g, ' ');
+    name = name.replace(/입금|출금|잔액|예금|통장|계좌|알림|안내|Web발신|web발신|CMS|자동이체|원|님/g, ' ');
+    name = name.replace(/[\[\]\{\}<>~\-–—_·:;'"“”‘’!?@#$%^&*+=|\\\/]+/g, ' ');
+    name = name.replace(/\d+/g, ' ').replace(/\s+/g, ' ').trim();
+    return { date:date, amount:amount, name:name, memo:text, bank:bank };
+  }
+  function parseDepositText(text){
+    const raw = String(text || '');
+    const lines = raw.split(/\r\n|\r|\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const half = Math.max(1, Math.floor(lines.length / 2));
+    const tabLines = lines.filter(l => l.indexOf('\t') >= 0).length;
+    const commaLines = lines.filter(l => (l.match(/,/g) || []).length >= 2).length;
+    if (tabLines >= half || commaLines >= half) return parseBankTable(raw);
+    const out = [];
+    lines.forEach(l => { const r = parseSmsLine(l); if (r) out.push(r); });
+    return out;
+  }
+
+  function depCandidates(amount){
+    return vouchers.filter(v => !v.paid && Number(v.total) === amount)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+  function depAliasesOf(v){
+    const out = [];
+    if (v.buyer && v.buyer.name) out.push(v.buyer.name);
+    if (v.buyer && v.buyer.ceo) out.push(v.buyer.ceo);
+    const c = contracts.find(x => x.id === v.contractId);
+    if (c){
+      if (c.ceo) out.push(c.ceo);
+      if (c.depositAliases){
+        String(c.depositAliases).split(/[,，;\/|\n]/).forEach(a => { if (String(a).trim()) out.push(String(a).trim()); });
+      }
+    }
+    return out.map(normName).filter(s => s.length >= 2);
+  }
+  function depNameHit(v, memoNorm){
+    if (!memoNorm) return false;
+    const list = depAliasesOf(v);
+    for (let i = 0; i < list.length; i++){
+      const a = list[i];
+      if (memoNorm.indexOf(a) >= 0) return true;
+      if (a.indexOf(memoNorm) >= 0 && memoNorm.length >= 2) return true;
+    }
+    return false;
+  }
+  function depMatch(){
+    const used = new Set();
+    depRows.forEach(r => {
+      if (r.done) return;
+      const cands = depCandidates(r.amount);
+      r.cands = cands;
+      r.matchId = null; r.kind = 'none'; r.checked = false;
+      const memoNorm = normName((r.memo || '') + ' ' + (r.name || ''));
+      const hit = cands.filter(v => !used.has(v.id) && depNameHit(v, memoNorm))[0];
+      if (hit){ used.add(hit.id); r.matchId = hit.id; r.kind = 'auto'; r.checked = true; return; }
+      const only = cands.filter(v => !used.has(v.id))[0];
+      if (only){ used.add(only.id); r.matchId = only.id; r.kind = 'confirm'; r.checked = false; }
+    });
+  }
+
+  function depShortMemo(r){
+    const memo = String(r.memo || '').replace(/\s+/g, ' ').trim();
+    if (!memo) return '';
+    if (normName(memo) === normName(r.name)) return '';
+    return memo.length > 46 ? memo.slice(0, 46) + '…' : memo;
+  }
+  function renderDeposit(){
+    const card = $('#depResultCard'), bar = $('#depBar'), list = $('#depList');
+    if (!card || !bar || !list) return;
+    if (!depRows.length){ card.hidden = true; bar.hidden = true; return; }
+    card.hidden = false;
+    const nAuto = depRows.filter(r => !r.done && r.kind === 'auto').length;
+    const nConf = depRows.filter(r => !r.done && r.kind === 'confirm').length;
+    const nNone = depRows.filter(r => !r.done && r.kind === 'none').length;
+    const nDone = depRows.filter(r => r.done).length;
+    $('#depCount').textContent = depRows.length + '건';
+    $('#depSummary').innerHTML =
+      '<span class="dep-chip auto">자동 일치 <b>' + nAuto + '</b></span>' +
+      '<span class="dep-chip confirm">금액 일치 <b>' + nConf + '</b></span>' +
+      '<span class="dep-chip none">미매칭 <b>' + nNone + '</b></span>' +
+      (nDone ? '<span class="dep-chip auto">처리 완료 <b>' + nDone + '</b></span>' : '') +
+      '<span class="dep-chip">합계 <b>' + won(depRows.reduce((s, r) => s + r.amount, 0)) + '</b></span>';
+
+    const usedBy = new Set();
+    depRows.forEach((r, i) => { if (r.checked && r.matchId) usedBy.add(r.matchId); });
+
+    list.innerHTML = depRows.map((r, i) => {
+      const tone = r.done ? 'done' : r.kind;
+      const tag = r.done ? '입금완료 처리됨'
+        : (r.kind === 'auto' ? '자동 일치'
+        : (r.kind === 'confirm' ? '금액 일치 · 확인 필요' : '미매칭'));
+      const sub = (r.date ? dotDate(r.date) : '날짜 없음') + (r.bank ? ' · ' + r.bank : '');
+      const memo = depShortMemo(r);
+      const cands = r.cands || [];
+      let inner = '';
+      if (r.done){
+        const v = vouchers.find(x => x.id === r.matchId);
+        inner = '<div class="dep-note">' + esc(v ? (v.date + ' · ' + v.buyer.name + ' 전표를 입금완료로 바꿨습니다.') : '입금완료로 처리했습니다.') + '</div>';
+      } else if (cands.length){
+        inner = '<select class="dep-sel" data-dep-voucher="' + i + '" aria-label="대조할 전표 선택">' +
+          cands.map(v => {
+            const other = usedBy.has(v.id) && v.id !== r.matchId;
+            return '<option value="' + v.id + '"' + (v.id === r.matchId ? ' selected' : '') + (other ? ' disabled' : '') + '>' +
+              esc(v.date + ' · ' + v.buyer.name + ' · ' + fmt(v.total) + '원' + (other ? ' (다른 입금에 선택됨)' : '')) + '</option>';
+          }).join('') + '</select>';
+      } else {
+        inner = '<div class="dep-note">금액이 같은 미수금 전표가 없습니다. 장부를 확인해 주세요.</div>';
+      }
+      return '<article class="dep-row' + (r.done ? ' done' : '') + (r.kind === 'none' && !r.done ? ' blocked' : '') + '">' +
+        '<input type="checkbox" data-dep-check="' + i + '"' + (r.checked && !r.done ? ' checked' : '') +
+          ((r.done || !cands.length) ? ' disabled' : '') + ' aria-label="' + esc(r.name || '입금') + ' 처리 선택">' +
+        '<div class="dep-main">' +
+          '<div class="dep-top"><span class="dep-name">' + esc(r.name || '입금자 미상') + '</span>' +
+          '<span class="dep-tag ' + tone + '">' + tag + '</span></div>' +
+          '<div class="dep-sub">' + esc(sub) + (memo ? ' · ' + esc(memo) : '') + '</div>' +
+          inner +
+        '</div>' +
+        '<div class="dep-amt"><b>' + fmt(r.amount) + '</b><span>원</span></div>' +
+      '</article>';
+    }).join('');
+
+    const picks = depRows.filter(r => r.checked && !r.done).length;
+    bar.hidden = false;
+    bar.innerHTML =
+      '<button class="btn emerald block" type="button" data-act="dep-apply"' + (picks ? '' : ' disabled') + '>선택한 ' + picks + '건 입금완료 처리</button>' +
+      '<p class="hint">' + (nConf ? '금액만 같은 ' + nConf + '건은 전표를 확인한 뒤 직접 체크해 주세요. ' : '') +
+      '처리한 전표는 매출 장부에 입금완료로 표시됩니다.</p>';
+  }
+
+  function depLoadRows(rows, label){
+    depRows = rows.map(r => Object.assign({ checked:false, done:false, matchId:null, kind:'none', cands:[] }, r));
+    if (!depRows.length){
+      depRows = [];
+      renderDeposit();
+      toast('입금 내역을 찾지 못했습니다. 첫 줄에 거래일자·입금액 같은 머리글이 있는지 확인해 주세요.');
+      return;
+    }
+    depMatch();
+    render();
+    renderDeposit();
+    const nAuto = depRows.filter(r => r.kind === 'auto').length;
+    const nConf = depRows.filter(r => r.kind === 'confirm').length;
+    toast('입금 ' + depRows.length + '건을 읽었습니다 · 자동 일치 ' + nAuto + '건, 확인 필요 ' + nConf + '건');
+  }
+  function depReadFile(file){
+    const name = String(file && file.name || '').toLowerCase();
+    if (/\.(xls|xlsx|xlsm|xlsb)$/.test(name)){
+      toast('엑셀 파일은 CSV로 저장해 올리시거나, 엑셀 표를 그대로 복사해 아래 칸에 붙여넣어 주세요.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (isBinaryBuffer(reader.result)){
+        toast('엑셀 형식 파일입니다. CSV로 저장해 올리시거나 엑셀 표를 그대로 복사해 아래 칸에 붙여넣어 주세요.');
+        return;
+      }
+      const dec = decodeBytes(reader.result);
+      depEnc = dec.enc;
+      const rows = parseBankTable(dec.text);
+      depLoadRows(rows, dec.enc);
+    };
+    reader.onerror = () => toast('파일을 읽지 못했습니다. 다시 시도해 주세요.');
+    reader.readAsArrayBuffer(file);
+  }
+  function depParsePaste(){
+    const box = $('#depText');
+    const text = box ? String(box.value || '') : '';
+    if (!text.trim()){ toast('입금 내역을 붙여넣어 주세요.'); return; }
+    depLoadRows(parseDepositText(text), '');
+  }
+  function depClear(){
+    depRows = [];
+    const box = $('#depText');
+    if (box) box.value = '';
+    renderDeposit();
+  }
+  function depApply(){
+    if (depBusy) return;
+    const picks = [];
+    const seen = new Set();
+    depRows.forEach((r, i) => {
+      if (!r.checked || r.done) return;
+      const selEl = document.querySelector('[data-dep-voucher="' + i + '"]');
+      const vid = selEl ? selEl.value : r.matchId;
+      if (!vid || seen.has(vid)) return;
+      const v = vouchers.find(x => x.id === vid);
+      if (!v || v.paid) return;
+      seen.add(vid);
+      picks.push({ row:r, voucher:v });
+    });
+    if (!picks.length){ toast('입금완료로 처리할 전표가 없습니다. 확인이 필요한 건은 전표를 골라 체크해 주세요.'); return; }
+    depBusy = true;
+    savePaidVouchers(picks.map(p => p.voucher.id)).then(ok => {
+      depBusy = false;
+      if (!ok) return;
+      picks.forEach(p => { p.row.done = true; p.row.checked = false; });
+      render();
+      renderDeposit();
+      toast(picks.length + '건을 입금완료로 처리했습니다.');
+    });
+  }
+
+  async function savePaidVouchers(ids){
+    try {
+      await sb('/rest/v1/rental_vouchers?id=in.(' + ids.map(encodeURIComponent).join(',') + ')',
+        {method:'PATCH', prefer:'return=minimal', json:{paid:true, updated_at:new Date().toISOString()}});
+    } catch(e){
+      toast('입금완료 처리에 실패했습니다. ' + e.message);
+      return false;
+    }
+    ids.forEach(id => { const v = vouchers.find(x => x.id === id); if (v) v.paid = true; });
+    return true;
+  }
+
   /* ───────── 회사 설정 ───────── */
   function renderSettings(){
     const f = $('#settingsForm');
@@ -1500,6 +1993,7 @@ button,input,select{font-family:inherit}
     renderLedger();
     renderContracts();
     renderInvoice();
+    renderDeposit();
   }
 
   /* ───────── 탭 ───────── */
@@ -1511,13 +2005,14 @@ button,input,select{font-family:inherit}
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    [['ledger','pane-ledger'],['contracts','pane-contracts'],['invoice','pane-invoice'],['settings','pane-settings']].forEach(pair => {
+    [['ledger','pane-ledger'],['contracts','pane-contracts'],['deposit','pane-deposit'],['invoice','pane-invoice'],['settings','pane-settings']].forEach(pair => {
       const el = document.getElementById(pair[1]);
       if (el) el.hidden = pair[0] !== tab;
     });
     if (tab === 'settings') renderSettings();
     if (tab === 'ledger' || tab === 'invoice') requestAnimationFrame(renderChart);
     if (tab === 'invoice') renderInvoice();
+    if (tab === 'deposit') renderDeposit();
     window.scrollTo({top:0, behavior:'auto'});
   }
 
@@ -1541,7 +2036,7 @@ button,input,select{font-family:inherit}
   }
 
   function contractFormHTML(c){
-    const v = c || {name:'',bizNo:'',ceo:'',email:'',uptae:'',jongmok:'',item:'',supply:'',issueDay:15,billType:'청구',active:true};
+    const v = c || {name:'',bizNo:'',ceo:'',email:'',depositAliases:'',uptae:'',jongmok:'',item:'',supply:'',issueDay:15,billType:'청구',active:true};
     const supply = Math.round(Number(v.supply)||0);
     return '' +
       '<p class="sheet-note">' + (c ? '수정한 내용은 앞으로 만들어지는 전표에 반영됩니다. 이미 만들어진 전표는 그대로 남습니다.' : '발행일이 되면 이번 달 전표가 자동으로 만들어집니다.') + '</p>' +
@@ -1558,6 +2053,9 @@ button,input,select{font-family:inherit}
       '<div class="field"><label for="f_email">담당자 이메일</label>' +
         '<input id="f_email" name="email" type="email" inputmode="email" value="' + esc(v.email) + '" placeholder="세금계산서 받을 이메일">' +
         '<p class="err" data-err="email">이메일 형식을 확인해 주세요.</p></div>' +
+      '<div class="field"><label for="f_alias">통장 입금자명(별칭)</label>' +
+        '<input id="f_alias" name="depositAliases" value="' + esc(v.depositAliases || '') + '" placeholder="예) 홍길동, 한빛">' +
+        '<p class="hint" style="margin-top:5px">통장에 거래처명과 다르게 찍히는 이름을 쉼표(,)로 구분해 넣으세요. 입금 확인 탭에서 이 이름으로도 자동 대조합니다.</p></div>' +
       '<div class="grid2">' +
         '<div class="field"><label for="f_uptae">업태</label><input id="f_uptae" name="uptae" value="' + esc(v.uptae) + '" placeholder="제조업"></div>' +
         '<div class="field"><label for="f_jongmok">종목</label><input id="f_jongmok" name="jongmok" value="' + esc(v.jongmok) + '" placeholder="진공펌프·부품"></div>' +
@@ -1660,6 +2158,7 @@ button,input,select{font-family:inherit}
       bizNo: bizFmt(fd.get('bizNo')||''),
       ceo: String(fd.get('ceo')||'').trim(),
       email: String(fd.get('email')||'').trim(),
+      depositAliases: String(fd.get('depositAliases')||'').trim(),
       uptae: String(fd.get('uptae')||'').trim(),
       jongmok: String(fd.get('jongmok')||'').trim(),
       item: String(fd.get('item')||'').trim(),
@@ -1883,6 +2382,9 @@ button,input,select{font-family:inherit}
           .catch(e => toast('변경하지 못했습니다. ' + e.message));
         break;
       }
+      case 'dep-parse': depParsePaste(); break;
+      case 'dep-clear': depClear(); break;
+      case 'dep-apply': depApply(); break;
       case 'download-csv': onDownloadCsv(); break;
       case 'mark-issued': markIssued(); break;
       case 'dismiss-banner': downloadInfo = null; renderInvoice(); break;
@@ -1924,6 +2426,9 @@ button,input,select{font-family:inherit}
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.matches('.js-month-input')){ setMonth(t.value); return; }
+    if (t.id === 'depFile'){ const f = t.files && t.files[0]; t.value = ''; if (f) depReadFile(f); return; }
+    if (t.matches('[data-dep-check]')){ const i = Number(t.dataset.depCheck); if (depRows[i]){ depRows[i].checked = t.checked; renderDeposit(); } return; }
+    if (t.matches('[data-dep-voucher]')){ const i = Number(t.dataset.depVoucher); if (depRows[i]){ depRows[i].matchId = t.value; depRows[i].checked = !!t.value; renderDeposit(); } return; }
     if (t.matches('[data-toggle-contract]')){
       const c = contracts.find(x => x.id === t.dataset.toggleContract);
       if (!c) return;
@@ -2142,7 +2647,7 @@ button,input,select{font-family:inherit}
   applyTheme();
   watchChart();
   const savedTab = ssGet(SS.tab);
-  if (savedTab && ['ledger','contracts','invoice','settings'].indexOf(savedTab) >= 0) switchTab(savedTab);
+  if (savedTab && ['ledger','contracts','deposit','invoice','settings'].indexOf(savedTab) >= 0) switchTab(savedTab);
   window.addEventListener('resize', () => {
     clearTimeout(chartTimer);
     chartTimer = setTimeout(renderChart, 80);
