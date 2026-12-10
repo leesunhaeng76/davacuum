@@ -650,6 +650,91 @@ button,input,select{font-family:inherit}
 .kindtag.both{color:var(--amber);background:var(--amber-soft)}
 .cli-line{font-size:11.5px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cli-line b{color:var(--ink-2);font-weight:600}
+.cli-line a.tel{color:inherit;text-decoration:none;border-bottom:1px dotted var(--line-2)}
+.cli-line a.tel:active{opacity:.7}
+.cli-line.addr{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45;word-break:break-word}
+/* ═════════ 거래처 원장 (v1.3) ═════════ */
+.ledger-modal{position:fixed;inset:0;z-index:120;display:flex;justify-content:center;overflow:auto;
+  background:rgba(10,16,28,.62);-webkit-overflow-scrolling:touch}
+.ledger-modal[hidden]{display:none}
+.ledger-paper{width:100%;max-width:860px;min-height:100%;background:#fff;color:#16233b;
+  display:flex;flex-direction:column;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif}
+@media (min-width:880px){
+  .ledger-modal{padding:18px 18px 26px;align-items:flex-start}
+  .ledger-paper{min-height:0;border-radius:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.65)}
+}
+.lg-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  padding:10px 14px;background:#eef2f8;border-bottom:1px solid #dbe3ee}
+.lg-bar .lg-title{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#16233b;margin-right:auto}
+.lg-bar input[type=date]{appearance:none;border:1px solid #cfd9e6;border-radius:8px;background:#fff;
+  color:#16233b;font:inherit;font-size:12px;padding:5px 7px;min-width:0}
+.lg-bar .lg-sep{color:#8494ab;font-size:11px}
+.lg-chip{appearance:none;border:1px solid #cfd9e6;background:#fff;color:#3c4d67;border-radius:8px;
+  font:inherit;font-size:11.5px;font-weight:600;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.lg-chip.on{border-color:#1c7f5f;background:#e3f5ee;color:#166a50}
+.lg-x{margin-left:auto;appearance:none;border:0;background:transparent;color:#5b6b84;
+  font-size:17px;line-height:1;padding:5px 7px;cursor:pointer}
+.lg-doc{padding:22px 22px 8px;flex:1 1 auto}
+.lg-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;
+  border-bottom:2px solid #16233b;padding-bottom:12px}
+.lg-head h3{margin:0 0 3px;font-size:19px;font-weight:800;letter-spacing:-.04em;color:#101c31}
+.lg-head .lg-org{font-size:11px;line-height:1.6;color:#5b6b84}
+.lg-head .lg-date{text-align:right;font-size:11px;line-height:1.65;color:#5b6b84;white-space:nowrap}
+.lg-head .lg-date b{display:block;font-size:12.5px;color:#16233b;font-weight:700;letter-spacing:-.02em}
+.lg-party{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0 4px}
+@media (max-width:560px){.lg-party{grid-template-columns:1fr}}
+.lg-party .lg-box{border:1px solid #dbe3ee;border-radius:9px;padding:9px 11px;min-width:0}
+.lg-party .lg-box i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.14em;
+  color:#8494ab;margin-bottom:4px}
+.lg-party .lg-box b{display:block;font-size:13px;font-weight:800;letter-spacing:-.03em;color:#101c31;
+  word-break:break-word;line-height:1.35}
+.lg-party .lg-box span{display:block;font-size:11px;line-height:1.6;color:#5b6b84;word-break:break-word}
+.lg-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 4px}
+.lg-sum>div{background:#f4f7fb;border:1px solid #e3eaf3;border-radius:9px;padding:8px 10px;min-width:0}
+.lg-sum i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#8494ab}
+.lg-sum b{display:block;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12.5px;
+  font-weight:700;letter-spacing:-.04em;color:#16233b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-sum b.bad{color:#c0392b}
+.lg-sum b.good{color:#1c7f5f}
+.lg-tblwrap{margin-top:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lg-table{width:100%;min-width:620px;border-collapse:collapse;margin-top:0;font-size:11px}
+.lg-table th{background:#eef2f8;border-top:1.5px solid #16233b;border-bottom:1px solid #cfd9e6;
+  padding:6px 7px;text-align:left;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#3c4d67;white-space:nowrap}
+.lg-table td{border-bottom:1px solid #e8edf4;padding:6px 7px;color:#243349;vertical-align:top}
+.lg-table td.num{text-align:right;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  font-size:10.5px;letter-spacing:-.04em;white-space:nowrap}
+.lg-table td.date{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:10px;color:#5b6b84;white-space:nowrap}
+.lg-table td.item{word-break:break-word;min-width:80px}
+.lg-table .tag{display:inline-block;font-size:9px;font-weight:700;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.lg-table .tag.s{background:#e6eefc;color:#2b5aa8}
+.lg-table .tag.b{background:#fdeee3;color:#a8621f}
+.lg-table .tag.paid{background:#e3f5ee;color:#166a50}
+.lg-table .tag.un{background:#fdeaea;color:#b83a2e}
+.lg-total td{border-top:1.5px solid #16233b;border-bottom:0;font-weight:800;color:#101c31}
+.lg-note{margin:12px 0 0;font-size:10px;line-height:1.6;color:#8494ab}
+.lg-actions{position:sticky;bottom:0;display:flex;gap:8px;padding:11px 14px;
+  background:#f7f9fc;border-top:1px solid #dbe3ee}
+.lg-actions .btn{flex:1 1 0;min-width:0}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body>*{display:none!important}
+  body>#ledgerSheet{display:block!important}
+  .ledger-modal{position:static!important;display:block!important;background:#fff!important;
+    padding:0!important;overflow:visible!important;height:auto!important}
+  .ledger-paper{max-width:none!important;width:auto!important;min-height:0!important;
+    box-shadow:none!important;border-radius:0!important}
+  .no-print{display:none!important}
+  .lg-doc{padding:0!important}
+  .lg-tblwrap{overflow:visible!important}
+  .lg-table{font-size:9.5pt}
+  .lg-table th,.lg-table td{padding:3.5px 6px}
+  .lg-table tr{page-break-inside:avoid}
+  .lg-table thead{display:table-header-group}
+  .lg-party,.lg-sum,.lg-box,.lg-table tr{break-inside:avoid}
+}
+
+/* ==LEDGER v1.3== */
 .cli-money{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
 .cli-money div{min-width:0}
 .cli-money span{display:block;font-size:10px;color:var(--muted)}
@@ -978,10 +1063,10 @@ button,input,select{font-family:inherit}
     <section class="pane" id="pane-clients" role="tabpanel" aria-label="거래처" hidden>
       <div class="sec-head">
         <h2>거래처 관리</h2>
-        <p>매출처·매입처를 등록해 두면 전표 작성 때 상호·사업자번호·대표자·이메일·입금자명이 자동으로 채워집니다.</p>
+        <p>매출처·매입처를 등록해 두면 전표 작성 때 상호·사업자번호·대표자·이메일·입금자명이 자동으로 채워집니다. 주소·전화번호도 함께 남겨 두면 찾을 때 바로 쓸 수 있습니다.</p>
       </div>
       <div class="filterbar">
-        <input id="cliSearch" class="search" type="search" placeholder="상호·사업자번호·대표자 검색" aria-label="거래처 검색">
+        <input id="cliSearch" class="search" type="search" placeholder="상호·사업자번호·대표자·전화번호·주소 검색" aria-label="거래처 검색">
       </div>
       <div class="kindchips" id="cliKinds"></div>
       <button class="btn primary block" type="button" data-act="new-client" style="margin-bottom:12px">+ 거래처 등록</button>
@@ -1050,7 +1135,7 @@ button,input,select{font-family:inherit}
       </div>
 
       <p class="hint">계약·전표·회사 정보는 로그인 계정의 서버 저장소에 보관됩니다. 휴대폰과 컴퓨터 어디서 열어도 같은 장부가 보입니다. 가끔 백업 파일을 받아 두면 안전합니다.</p>
-      <p class="foot-note">청호솔루션 렌탈 회계 · 웹서버판 v1.2</p>
+      <p class="foot-note">청호솔루션 렌탈 회계 · 웹서버판 v1.2.1</p>
     </section>
   </main>
 </div>
@@ -1085,6 +1170,27 @@ button,input,select{font-family:inherit}
     <div class="dialog-actions">
       <button class="btn quiet" type="button" data-act="dialog-cancel">취소</button>
       <button class="btn danger" type="button" id="dialogOk">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- 거래처 원장 -->
+<div class="ledger-modal" id="ledgerSheet" hidden>
+  <div class="ledger-paper" role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+    <div class="lg-bar no-print">
+      <span class="lg-title" id="lgBarTitle">거래처 원장</span>
+      <input type="date" id="lgFrom" aria-label="시작일">
+      <span class="lg-sep">~</span>
+      <input type="date" id="lgTo" aria-label="종료일">
+      <button class="lg-chip" type="button" data-act="ledger-range" data-range="month">이번 달</button>
+      <button class="lg-chip" type="button" data-act="ledger-range" data-range="q3">최근 3개월</button>
+      <button class="lg-chip" type="button" data-act="ledger-range" data-range="year">올해 전체</button>
+      <button class="lg-x" type="button" data-act="ledger-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="lg-doc" id="ledgerDoc"></div>
+    <div class="lg-actions no-print">
+      <button class="btn quiet" type="button" data-act="ledger-print">인쇄 / PDF 저장</button>
+      <button class="btn primary" type="button" data-act="ledger-csv">원장 CSV 다운로드</button>
     </div>
   </div>
 </div>
@@ -2172,7 +2278,7 @@ button,input,select{font-family:inherit}
     function rowToClient(r){
       return {
         id: r.id, kind: r.kind || '공통', name: r.name || '', bizNo: r.biz_no || '',
-        ceo: r.ceo || '', phone: r.phone || '', email: r.email || '',
+        ceo: r.ceo || '', phone: r.phone || '', email: r.email || '', address: r.address || '',
         uptae: r.uptae || '', jongmok: r.jongmok || '',
         depositAliases: r.deposit_aliases || '', memo: r.memo || '',
         createdAt: r.created_at || ''
@@ -2181,7 +2287,7 @@ button,input,select{font-family:inherit}
     function clientRowDb(c){
       return {
         id: c.id, kind: c.kind || '공통', name: c.name || '', biz_no: c.bizNo || '',
-        ceo: c.ceo || '', phone: c.phone || '', email: c.email || '',
+        ceo: c.ceo || '', phone: c.phone || '', email: c.email || '', address: c.address || '',
         uptae: c.uptae || '', jongmok: c.jongmok || '',
         deposit_aliases: c.depositAliases || '', memo: c.memo || '',
         updated_at: new Date().toISOString()
@@ -2529,7 +2635,8 @@ button,input,select{font-family:inherit}
         '<div class="cli-name">' + esc(c.name) + '</div>' +
       '</div>' +
       '<div class="cli-line">사업자 <b>' + esc(c.bizNo || '미입력') + '</b>' + (c.ceo ? ' · 대표 ' + esc(c.ceo) : '') + '</div>' +
-      (c.phone ? '<div class="cli-line">연락처 <b>' + esc(c.phone) + '</b></div>' : '') +
+      (c.phone ? '<div class="cli-line">전화 <a class="tel" href="tel:' + esc(digits(c.phone)) + '"><b>' + esc(c.phone) + '</b></a></div>' : '') +
+      (c.address ? '<div class="cli-line addr">주소 ' + esc(c.address) + '</div>' : '') +
       (c.email ? '<div class="cli-line">' + esc(c.email) + '</div>' : '') +
       (c.depositAliases ? '<div class="cli-line">입금자명 <b>' + esc(c.depositAliases) + '</b></div>' : '') +
       (sub ? '<div class="cli-line">' + esc(sub) + '</div>' : '') +
@@ -2543,6 +2650,7 @@ button,input,select{font-family:inherit}
       '<div class="cli-foot">' +
         '<span class="muted">매출 ' + st.salesCount + '건 · 매입 ' + st.purCount + '건</span>' +
         '<span class="c-actions">' +
+          '<button class="linkbtn" type="button" data-act="client-ledger" data-id="' + c.id + '">원장</button>' +
           '<button class="linkbtn" type="button" data-act="edit-client" data-id="' + c.id + '">수정</button>' +
           '<button class="linkbtn danger" type="button" data-act="del-client" data-id="' + c.id + '">삭제</button>' +
         '</span>' +
@@ -2559,7 +2667,7 @@ button,input,select{font-family:inherit}
     if (cliKind !== '전체') list = list.filter(function(c){ return c.kind === cliKind; });
     if (cliQuery){
       const q = normKey(cliQuery);
-      list = list.filter(function(c){ return normKey([c.name, c.bizNo, c.ceo, c.phone, c.email, c.memo].join(' ')).indexOf(q) >= 0; });
+      list = list.filter(function(c){ return normKey([c.name, c.bizNo, c.ceo, c.phone, c.email, c.address, c.uptae, c.jongmok, c.memo].join(' ')).indexOf(q) >= 0; });
     }
     const ul = $('#cliList');
     if (ul) ul.innerHTML = list.length
@@ -2568,6 +2676,222 @@ button,input,select{font-family:inherit}
         ? emptyBlock('조건에 맞는 거래처가 없습니다', '검색어나 구분을 바꿔 보세요.')
         : emptyBlock('등록된 거래처가 없습니다', '매출처·매입처를 등록해 두면 전표 작성 때 자동으로 채워집니다.'));
   }
+
+
+  /* ══════════════════════ 거래처별 원장 (v1.3) ══════════════════════ */
+  var ledgerClientId = null;
+  var ledgerFrom = '';
+  var ledgerTo = '';
+
+  function lgPad(n){ return (n < 10 ? '0' : '') + n; }
+  function lgToday(){ return ymd(new Date()); }
+  function lgMonthStart(d){
+    return d.slice(0,4) + '-' + d.slice(5,7) + '-01';
+  }
+  function lgQuick(kind){
+    var today = lgToday();
+    if (kind === 'month') return [lgMonthStart(today), today];
+    if (kind === 'q3'){
+      var d = new Date();
+      d.setMonth(d.getMonth() - 2, 1);
+      return [ymd(d), today];
+    }
+    return [today.slice(0,4) + '-01-01', today];
+  }
+  function lgMoney(n){ return won(Math.round(Number(n) || 0)); }
+  function lgNum(n){ return fmt(Math.round(Number(n) || 0)); }
+
+  function ledgerEntries(c, from, to){
+    var key = normKey(c.name);
+    var keep = function(d){
+      d = String(d || '').slice(0,10);
+      if (!d) return false;
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      return true;
+    };
+    var rows = [];
+    vouchers.forEach(function(v){
+      var match = (c.id && v.clientId === c.id) || (key && normKey(v.buyer && v.buyer.name) === key);
+      if (!match || !keep(v.date)) return;
+      rows.push({
+        date: String(v.date || '').slice(0,10), kind: '매출',
+        item: v.item || '', qty: '', no: v.voucherNo || '',
+        supply: Number(v.supply) || 0, vat: Number(v.vat) || 0, total: Number(v.total) || 0,
+        paid: !!v.paid, invoice: v.invoice || '미발행', memo: v.memo || ''
+      });
+    });
+    purchases.forEach(function(p){
+      var match = (c.id && p.clientId === c.id) || (key && normKey(p.clientName) === key);
+      if (!match || !keep(p.date)) return;
+      rows.push({
+        date: String(p.date || '').slice(0,10), kind: '매입',
+        item: p.itemName || '', qty: Number(p.qty) || 0, no: '',
+        supply: Number(p.supply) || 0, vat: Number(p.vat) || 0, total: Number(p.total) || 0,
+        paid: !!p.paid, invoice: p.invoiceReceived ? '수취완료' : '미수취', memo: p.memo || ''
+      });
+    });
+    rows.sort(function(a, b){
+      return String(a.date).localeCompare(String(b.date)) || (a.kind === '매출' ? -1 : 1);
+    });
+    return rows;
+  }
+
+  function ledgerSummary(rows){
+    var sum = function(list, f){ return list.reduce(function(s, x){ return s + (Number(f(x)) || 0); }, 0); };
+    var sales = rows.filter(function(r){ return r.kind === '매출'; });
+    var buys = rows.filter(function(r){ return r.kind === '매입'; });
+    var salesPaid = sum(sales.filter(function(r){ return r.paid; }), function(r){ return r.total; });
+    var buyPaid = sum(buys.filter(function(r){ return r.paid; }), function(r){ return r.total; });
+    return {
+      salesTotal: sum(sales, function(r){ return r.total; }), salesPaid: salesPaid,
+      salesUnpaid: sum(sales, function(r){ return r.total; }) - salesPaid, salesCount: sales.length,
+      buyTotal: sum(buys, function(r){ return r.total; }), buyPaid: buyPaid,
+      buyUnpaid: sum(buys, function(r){ return r.total; }) - buyPaid, buyCount: buys.length
+    };
+  }
+
+  function renderLedger(){
+    var sheet = $('#ledgerSheet');
+    var doc = $('#ledgerDoc');
+    if (!sheet || !doc) return;
+    var c = clientById(ledgerClientId);
+    if (!c){ closeLedger(); return; }
+    $('#lgFrom').value = ledgerFrom;
+    $('#lgTo').value = ledgerTo;
+    $('#lgBarTitle').textContent = c.name + ' 원장';
+    var rows = ledgerEntries(c, ledgerFrom, ledgerTo);
+    var sum = ledgerSummary(rows);
+    var span = fdate(ledgerFrom) + ' ~ ' + fdate(ledgerTo);
+    var buyerLines = [
+      c.bizNo ? '사업자 ' + c.bizNo : '사업자 미입력',
+      c.ceo ? '대표 ' + c.ceo : '',
+      c.phone ? '전화 ' + c.phone : '',
+      c.email || ''
+    ].filter(Boolean).join(' · ');
+    var org = [settings.name, settings.bizNo ? '사업자 ' + settings.bizNo : '', settings.ceo ? '대표 ' + settings.ceo : '',
+      settings.addr, settings.email].filter(Boolean).join(' · ');
+
+    var body = rows.length ? rows.map(function(r){
+      return '<tr>' +
+        '<td class="date">' + esc(r.date.replace(/-/g, '.')) + '</td>' +
+        '<td><span class="tag ' + (r.kind === '매출' ? 's' : 'b') + '">' + r.kind + '</span></td>' +
+        '<td class="item">' + esc(r.item || '-') + '</td>' +
+        '<td class="num">' + (r.qty === '' ? '-' : lgNum(r.qty)) + '</td>' +
+        '<td class="num">' + lgNum(r.supply) + '</td>' +
+        '<td class="num">' + lgNum(r.vat) + '</td>' +
+        '<td class="num"><b>' + lgNum(r.total) + '</b></td>' +
+        '<td><span class="tag ' + (r.paid ? 'paid' : 'un') + '">' + (r.kind === '매출' ? (r.paid ? '입금완료' : '미수') : (r.paid ? '지급완료' : '미지급')) + '</span></td>' +
+        '<td>' + esc(r.invoice) + '</td>' +
+      '</tr>';
+    }).join('') : '';
+
+    doc.innerHTML =
+      '<div class="lg-head">' +
+        '<div>' +
+          '<h3>거래처 원장</h3>' +
+          '<div class="lg-org">' + esc(org) + '</div>' +
+        '</div>' +
+        '<div class="lg-date"><b>' + span + '</b>출력일 ' + fdate(lgToday()) + '</div>' +
+      '</div>' +
+      '<div class="lg-party">' +
+        '<div class="lg-box"><i>공급자</i><b>' + esc(settings.name || '청호솔루션') + '</b>' +
+          '<span>' + esc(settings.addr || '') + '</span></div>' +
+        '<div class="lg-box"><i>거래처</i><b>' + esc(c.name) + '</b><span>' + esc(buyerLines) + '</span>' +
+          (c.address ? '<span>주소 ' + esc(c.address) + '</span>' : '') + '</div>' +
+      '</div>' +
+      '<div class="lg-sum">' +
+        '<div><i>매출 합계</i><b>' + lgMoney(sum.salesTotal) + '</b></div>' +
+        '<div><i>입금완료</i><b class="good">' + lgMoney(sum.salesPaid) + '</b></div>' +
+        '<div><i>미수금</i><b class="' + (sum.salesUnpaid ? 'bad' : '') + '">' + lgMoney(sum.salesUnpaid) + '</b></div>' +
+        '<div><i>매입 합계</i><b>' + lgMoney(sum.buyTotal) + '</b></div>' +
+        '<div><i>지급완료</i><b class="good">' + lgMoney(sum.buyPaid) + '</b></div>' +
+        '<div><i>미지급금</i><b class="' + (sum.buyUnpaid ? 'bad' : '') + '">' + lgMoney(sum.buyUnpaid) + '</b></div>' +
+      '</div>' +
+      '<div class="lg-tblwrap"><table class="lg-table">' +
+        '<thead><tr><th>일자</th><th>구분</th><th>품목</th><th>수량</th><th>공급가액</th><th>세액</th><th>합계</th><th>결제</th><th>세금계산서</th></tr></thead>' +
+        '<tbody>' + body + '</tbody>' +
+        (rows.length
+          ? '<tfoot><tr class="lg-total"><td colspan="4">합계 (' + rows.length + '건 · 매출 ' + sum.salesCount + ' / 매입 ' + sum.buyCount + ')</td>' +
+            '<td class="num">' + lgNum(rows.reduce(function(s, r){ return s + (Number(r.supply) || 0); }, 0)) + '</td>' +
+            '<td class="num">' + lgNum(rows.reduce(function(s, r){ return s + (Number(r.vat) || 0); }, 0)) + '</td>' +
+            '<td class="num">' + lgNum(rows.reduce(function(s, r){ return s + (Number(r.total) || 0); }, 0)) + '</td>' +
+            '<td colspan="2"></td></tr></tfoot>'
+          : '') +
+      '</table></div>' +
+      (rows.length ? '' : '<p class="lg-note" style="margin-top:16px">이 기간에는 이 거래처로 만든 전표가 없습니다. 위에서 기간을 넓혀 보세요.</p>') +
+      '<p class="lg-note">합계 금액은 부가세를 포함한 금액입니다. 매출은 발행일, 매입은 매입일자 기준으로 정렬했습니다.</p>';
+
+    var chips = document.querySelectorAll('[data-act="ledger-range"]');
+    for (var i = 0; i < chips.length; i++){
+      var qr = lgQuick(chips[i].dataset.range || 'month');
+      chips[i].classList.toggle('on', qr[0] === ledgerFrom && qr[1] === ledgerTo);
+    }
+  }
+
+  function openLedger(id){
+    var c = clientById(id);
+    if (!c) return;
+    ledgerClientId = id;
+    var r = lgQuick('month');
+    ledgerFrom = r[0];
+    ledgerTo = r[1];
+    renderLedger();
+    $('#ledgerSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLedger(){
+    var sheet = $('#ledgerSheet');
+    if (sheet) sheet.hidden = true;
+    document.body.style.overflow = '';
+    ledgerClientId = null;
+  }
+  function ledgerCsv(){
+    var c = clientById(ledgerClientId);
+    if (!c) return;
+    var rows = ledgerEntries(c, ledgerFrom, ledgerTo);
+    var head = ['일자', '구분', '품목', '수량', '공급가액', '세액', '합계', '결제상태', '세금계산서', '메모'];
+    var out = [head];
+    rows.forEach(function(r){
+      out.push([r.date, r.kind, r.item, r.qty === '' ? '' : String(r.qty), String(r.supply), String(r.vat),
+        String(r.total), r.paid ? (r.kind === '매출' ? '입금완료' : '지급완료') : (r.kind === '매출' ? '미수' : '미지급'),
+        r.invoice, r.memo || '']);
+    });
+    var sum = ledgerSummary(rows);
+    out.push([]);
+    out.push(['매출 합계', '', '', '', '', '', String(sum.salesTotal), '입금완료 ' + sum.salesPaid, '미수금 ' + sum.salesUnpaid, '']);
+    out.push(['매입 합계', '', '', '', '', '', String(sum.buyTotal), '지급완료 ' + sum.buyPaid, '미지급금 ' + sum.buyUnpaid, '']);
+    var csv = '\uFEFF' + out.map(function(r){
+      return r.map(function(v){
+        var s = String(v == null ? '' : v);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',');
+    }).join('\r\n') + '\r\n';
+    var safeName = String(c.name).replace(/[\\\/:*?"<>|\r\n]/g, '').replace(/\s+/g, '');
+    var span = ledgerFrom.replace(/-/g, '') + '-' + ledgerTo.replace(/-/g, '');
+    downloadFile(csv, '청호솔루션_거래처원장_' + safeName + '_' + span + '.csv', 'text/csv;charset=utf-8');
+    toast(rows.length + '건의 거래처 원장 CSV를 만들었습니다.');
+  }
+  function ledgerQuick(kind){
+    var r = lgQuick(kind);
+    ledgerFrom = r[0];
+    ledgerTo = r[1];
+    renderLedger();
+  }
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'lgFrom' || t.id === 'lgTo'){
+      var v = String(t.value || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+      if (t.id === 'lgFrom') ledgerFrom = v; else ledgerTo = v;
+      renderLedger();
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && $('#ledgerSheet') && !$('#ledgerSheet').hidden) closeLedger();
+  });
+
 
   /* ───────── 전표 폼에 넣는 선택 상자 ───────── */
   function clientPickerHTML(role){
@@ -2664,7 +2988,7 @@ button,input,select{font-family:inherit}
   }
 
   function clientFormHTML(c){
-    const v = c || { kind: '공통', name: '', bizNo: '', ceo: '', phone: '', email: '', uptae: '', jongmok: '', depositAliases: '', memo: '' };
+    const v = c || { kind: '공통', name: '', bizNo: '', ceo: '', phone: '', email: '', address: '', uptae: '', jongmok: '', depositAliases: '', memo: '' };
     return '' +
       '<div class="field"><label>구분</label><div class="seg seg3" role="radiogroup" aria-label="거래처 구분">' +
         FEAT_KINDS.map(function(k){
@@ -2678,10 +3002,13 @@ button,input,select{font-family:inherit}
         '<div class="field"><label for="c_ceo">대표자명</label><input id="c_ceo" name="ceo" value="' + esc(v.ceo || '') + '" placeholder="대표자"></div>' +
       '</div>' +
       '<div class="grid2">' +
-        '<div class="field"><label for="c_phone">연락처</label><input id="c_phone" name="phone" inputmode="tel" value="' + esc(v.phone || '') + '" placeholder="010-0000-0000"></div>' +
+        '<div class="field"><label for="c_phone">전화번호</label><input id="c_phone" name="phone" type="tel" inputmode="tel" value="' + esc(v.phone || '') + '" placeholder="010-0000-0000"></div>' +
         '<div class="field"><label for="c_email">이메일</label><input id="c_email" name="email" type="email" inputmode="email" value="' + esc(v.email || '') + '" placeholder="세금계산서 받을 이메일">' +
           '<p class="err" data-err="email">이메일 형식을 확인해 주세요.</p></div>' +
       '</div>' +
+      '<div class="field"><label for="c_addr">주소</label>' +
+        '<textarea id="c_addr" name="address" rows="2" autocomplete="street-address" placeholder="예) 경기도 안산시 단원구 능안로 81, 6층 6054호">' + esc(v.address || '') + '</textarea>' +
+        '<p class="hint" style="margin-top:5px">세금계산서·납품에 쓰는 사업장 주소를 넣어 두세요.</p></div>' +
       '<div class="grid2">' +
         '<div class="field"><label for="c_uptae">업태</label><input id="c_uptae" name="uptae" value="' + esc(v.uptae || '') + '" placeholder="제조업"></div>' +
         '<div class="field"><label for="c_jongmok">종목</label><input id="c_jongmok" name="jongmok" value="' + esc(v.jongmok || '') + '" placeholder="진공펌프·부품"></div>' +
@@ -2837,6 +3164,7 @@ button,input,select{font-family:inherit}
       ceo: String(fd.get('ceo') || '').trim(),
       phone: String(fd.get('phone') || '').trim(),
       email: String(fd.get('email') || '').trim(),
+      address: String(fd.get('address') || '').trim(),
       uptae: String(fd.get('uptae') || '').trim(),
       jongmok: String(fd.get('jongmok') || '').trim(),
       depositAliases: String(fd.get('depositAliases') || '').trim(),
@@ -3037,6 +3365,11 @@ button,input,select{font-family:inherit}
     if (act === 'edit-item'){ openFeatSheet('item', id); return; }
     if (act === 'stock-move'){ openFeatSheet('stock', id, el.dataset.kind || '입고'); return; }
     if (act === 'cli-kind'){ cliKind = el.dataset.kind || '전체'; renderClients(); return; }
+    if (act === 'client-ledger'){ openLedger(id); return; }
+    if (act === 'ledger-close'){ closeLedger(); return; }
+    if (act === 'ledger-print'){ window.print(); return; }
+    if (act === 'ledger-csv'){ ledgerCsv(); return; }
+    if (act === 'ledger-range'){ ledgerQuick(el.dataset.range || 'month'); return; }
     if (act === 'inv-low-filter'){ invLowOnly = !invLowOnly; renderInventory(); return; }
     if (act === 'toggle-pur-paid'){
       const p = purchases.filter(function(x){ return x.id === id; })[0];
@@ -3589,7 +3922,8 @@ button,input,select{font-family:inherit}
       case 'mark-issued': markIssued(); break;
       case 'dismiss-banner': downloadInfo = null; renderInvoice(); break;
       case 'backup': {
-        const payload = {app:'청호솔루션 렌탈 회계', version:1, exportedAt:new Date().toISOString(), settings, contracts, vouchers};
+        const payload = {app:'청호솔루션 렌탈 회계', version:2, exportedAt:new Date().toISOString(), settings, contracts, vouchers,
+          clients, purchases, inventory, stockLogs};
         downloadFile(JSON.stringify(payload, null, 2), '청호솔루션_렌탈회계_백업_' + ymd(new Date()) + '.json', 'application/json');
         toast('백업 파일을 만들었습니다.');
         break;
