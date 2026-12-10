@@ -1174,6 +1174,19 @@ button,input,select{font-family:inherit}
   </div>
 </div>
 
+<!-- ==BIZDUP== -->
+<div class="dialog" id="bizDup" hidden>
+  <div class="dialog-backdrop" data-act="biz-dup-close"></div>
+  <div class="dialog-card" role="alertdialog" aria-modal="true" aria-labelledby="bizDupTitle" aria-describedby="bizDupMsg">
+    <h3 id="bizDupTitle">이미 등록된 사업자등록번호입니다.</h3>
+    <p id="bizDupMsg"></p>
+    <p class="hint" style="margin:0 0 12px">같은 번호로는 한 곳만 등록할 수 있습니다. 기존 거래처를 수정하거나 다른 번호를 넣어 주세요.</p>
+    <div class="dialog-actions">
+      <button class="btn danger" type="button" data-act="biz-dup-close">확인</button>
+    </div>
+  </div>
+</div>
+
 <!-- 거래처 원장 -->
 <div class="ledger-modal" id="ledgerSheet" hidden>
   <div class="ledger-paper" role="dialog" aria-modal="true" aria-labelledby="lgTitle">
@@ -2678,6 +2691,32 @@ button,input,select{font-family:inherit}
   }
 
 
+  /* ───────── 사업자등록번호 중복 안내 ───────── */
+  function bizKeyOf(v){ return digits(v || ''); }
+  function findClientByBizNo(bizNo, exceptId){
+    var key = bizKeyOf(bizNo);
+    if (!key) return null;
+    var skip = exceptId || '';
+    for (var i = 0; i < clients.length; i++){
+      var c = clients[i];
+      if (!c || c.id === skip) continue;
+      if (bizKeyOf(c.bizNo) === key) return c;
+    }
+    return null;
+  }
+  function showBizDup(dup, bizNo){
+    var box = $('#bizDup');
+    if (!box) return;
+    var shownNo = (dup && dup.bizNo) ? dup.bizNo : bizNo;
+    $('#bizDupMsg').textContent = '기존 거래처: ' + ((dup && dup.name) || '(상호 없음)') + ' (' + (shownNo || '') + ')';
+    box.hidden = false;
+    setTimeout(function(){ var b = box.querySelector('button'); if (b) b.focus(); }, 40);
+  }
+  function closeBizDup(){
+    var box = $('#bizDup');
+    if (box) box.hidden = true;
+  }
+
   /* ══════════════════════ 거래처별 원장 (v1.3) ══════════════════════ */
   var ledgerClientId = null;
   var ledgerFrom = '';
@@ -3181,6 +3220,8 @@ button,input,select{font-family:inherit}
       if (bad) bad.focus();
       return;
     }
+    const dupClient = findClientByBizNo(data.bizNo, sheetId || '');
+    if (dupClient){ showBizDup(dupClient, data.bizNo); return; }
     const prev = sheetId ? clientById(sheetId) : null;
     let c;
     if (prev) c = Object.assign(prev, data);
@@ -3366,6 +3407,7 @@ button,input,select{font-family:inherit}
     if (act === 'stock-move'){ openFeatSheet('stock', id, el.dataset.kind || '입고'); return; }
     if (act === 'cli-kind'){ cliKind = el.dataset.kind || '전체'; renderClients(); return; }
     if (act === 'client-ledger'){ openLedger(id); return; }
+    if (act === 'biz-dup-close'){ closeBizDup(); return; }
     if (act === 'ledger-close'){ closeLedger(); return; }
     if (act === 'ledger-print'){ window.print(); return; }
     if (act === 'ledger-csv'){ ledgerCsv(); return; }
